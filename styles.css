@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.111";
+  --ds-version: "1.2.8.115";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6584,38 +6584,38 @@ html[data-tema="neutro"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(237,237,237,0.55);
   --cyan-chart-line: rgba(237,237,237,0.16);
 }
-/* Volt (solo de noche) · claro · texto 18.1 · acento 3.1 */
+/* Volt · claro · texto 18.1 · acento 5.4 (v1.2.8.115: de día el lima pasa a violeta eléctrico; un amarillo no se lee sobre claro) */
 html[data-tema="volt"][data-theme="light"] {
-  --bg: #f4f4f5;
-  --bg-elev: #f8f8f8;
+  --bg: #f4f4f6;
+  --bg-elev: #f8f8f9;
   --bg-elev-2: #fbfbfb;
   --card-bg: #fbfbfb;
   --tile-bg: #fcfcfc;
-  --bg-soft: #e1e1e2;
+  --bg-soft: #e1e1e3;
   --line: rgba(9,9,11,0.1);
   --line-strong: rgba(9,9,11,0.16);
   --text: #09090b;
   --muted: #545456;
-  --muted-2: #6c6c6d;
-  --cyan: #77970c;
-  --accent-rgb: 119,151,12;
-  --cyan-soft: rgba(119,151,12,0.12);
-  --cyan-soft-2: rgba(119,151,12,0.18);
-  --cyan-label: rgba(119,151,12,0.6);
-  --cyan-night: #77970c;
-  --text-cyan-muted: rgba(119,151,12,0.75);
-  --gridline: rgba(119,151,12,0.16);
-  --cyan-a12: rgba(119,151,12,0.12);
-  --cyan-a18: rgba(119,151,12,0.18);
-  --cyan-a22: rgba(119,151,12,0.22);
-  --cyan-a24: rgba(119,151,12,0.24);
-  --cyan-a25: rgba(119,151,12,0.25);
-  --cyan-a28: rgba(119,151,12,0.28);
-  --cyan-a38: rgba(119,151,12,0.38);
-  --cyan-chart-bar: rgba(119,151,12,0.55);
-  --cyan-chart-line: rgba(119,151,12,0.16);
+  --muted-2: #6c6c6e;
+  --cyan: #5b3cff;
+  --accent-rgb: 91,60,255;
+  --cyan-soft: rgba(91,60,255,0.12);
+  --cyan-soft-2: rgba(91,60,255,0.18);
+  --cyan-label: rgba(91,60,255,0.6);
+  --cyan-night: #5b3cff;
+  --text-cyan-muted: rgba(91,60,255,0.75);
+  --gridline: rgba(91,60,255,0.16);
+  --cyan-a12: rgba(91,60,255,0.12);
+  --cyan-a18: rgba(91,60,255,0.18);
+  --cyan-a22: rgba(91,60,255,0.22);
+  --cyan-a24: rgba(91,60,255,0.24);
+  --cyan-a25: rgba(91,60,255,0.25);
+  --cyan-a28: rgba(91,60,255,0.28);
+  --cyan-a38: rgba(91,60,255,0.38);
+  --cyan-chart-bar: rgba(91,60,255,0.55);
+  --cyan-chart-line: rgba(91,60,255,0.16);
 }
-/* Volt (solo de noche) · oscuro · texto 18.1 · acento 15.2 */
+/* Volt · oscuro · texto 18.1 · acento 15.2 */
 html[data-tema="volt"]:not([data-theme="light"]) {
   --bg: #09090b;
   --bg-elev: #101012;
@@ -6646,68 +6646,6 @@ html[data-tema="volt"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(202,240,76,0.55);
   --cyan-chart-line: rgba(202,240,76,0.16);
 }
-/* Alto contraste · claro · texto 17.8 sobre el fondo, 21 sobre las tarjetas · acento 7.7 sobre las tarjetas (v1.2.8.111: con todo en blanco las tarjetas no se despegaban del fondo) */
-html[data-tema="alto-contraste"][data-theme="light"] {
-  --bg: #e6e6e6;
-  --bg-elev: #f2f2f2;
-  --bg-elev-2: #ffffff;
-  --card-bg: #ffffff;
-  --tile-bg: #ffffff;
-  --bg-soft: #d6d6d6;
-  --line: rgba(0,0,0,0.3);
-  --line-strong: rgba(0,0,0,0.5);
-  --text: #000000;
-  --muted: #1a1a1a;
-  --muted-2: #2e2e2e;
-  --cyan: #005a73;
-  --accent-rgb: 0,90,115;
-  --cyan-soft: rgba(0,90,115,0.12);
-  --cyan-soft-2: rgba(0,90,115,0.18);
-  --cyan-label: rgba(0,90,115,0.6);
-  --cyan-night: #005a73;
-  --text-cyan-muted: rgba(0,90,115,0.75);
-  --gridline: rgba(0,90,115,0.16);
-  --cyan-a12: rgba(0,90,115,0.12);
-  --cyan-a18: rgba(0,90,115,0.18);
-  --cyan-a22: rgba(0,90,115,0.22);
-  --cyan-a24: rgba(0,90,115,0.24);
-  --cyan-a25: rgba(0,90,115,0.25);
-  --cyan-a28: rgba(0,90,115,0.28);
-  --cyan-a38: rgba(0,90,115,0.38);
-  --cyan-chart-bar: rgba(0,90,115,0.55);
-  --cyan-chart-line: rgba(0,90,115,0.16);
-}
-/* Alto contraste · oscuro · texto 21.0 · acento 11.1 */
-html[data-tema="alto-contraste"]:not([data-theme="light"]) {
-  --bg: #000000;
-  --bg-elev: #0d0d0d;
-  --bg-elev-2: #1a1a1a;
-  --card-bg: #1a1a1a;
-  --tile-bg: #222222;
-  --bg-soft: #2b2b2b;
-  --line: rgba(255,255,255,0.3);
-  --line-strong: rgba(255,255,255,0.5);
-  --text: #ffffff;
-  --muted: #e6e6e6;
-  --muted-2: #cccccc;
-  --cyan: #00ccff;
-  --accent-rgb: 0,204,255;
-  --cyan-soft: rgba(0,204,255,0.12);
-  --cyan-soft-2: rgba(0,204,255,0.18);
-  --cyan-label: rgba(0,204,255,0.6);
-  --cyan-night: #00ccff;
-  --text-cyan-muted: rgba(0,204,255,0.75);
-  --gridline: rgba(0,204,255,0.16);
-  --cyan-a12: rgba(0,204,255,0.12);
-  --cyan-a18: rgba(0,204,255,0.18);
-  --cyan-a22: rgba(0,204,255,0.22);
-  --cyan-a24: rgba(0,204,255,0.24);
-  --cyan-a25: rgba(0,204,255,0.25);
-  --cyan-a28: rgba(0,204,255,0.28);
-  --cyan-a38: rgba(0,204,255,0.38);
-  --cyan-chart-bar: rgba(0,204,255,0.55);
-  --cyan-chart-line: rgba(0,204,255,0.16);
-}
 /* La Q del logo no sigue al tema: es la marca. Cubre el logo animado
    (.yqs) y cualquier SVG inline del logo: el trazo de la Q empieza
    siempre con "M57.91", aunque el SVG no tenga clase ni aria-label. */
@@ -6716,20 +6654,20 @@ html[data-tema]:not([data-theme="light"]) path[d^="M57.91"] { fill: #00ccff; }
 html[data-tema][data-theme="light"] .yqs,
 html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
 
-/* ── Selector de tema (§96 · beta, v1.2.8.110) ── */
-/* Preferencias › Apariencia: el modo arriba, con íconos, y dos listas, tema de
-   día y tema de noche. Cada opción es una franja pintada con su propio tema:
-   su fondo, su nombre en su tinta y un botón en su acento que dice «Usar»
-   («En uso» en el elegido). Se aplica y se guarda al tocar. La conducta la
-   pone yiqi-runtime.js por delegación sobre [data-tema-dia] y [data-tema-noche]. */
-.ds-tema-list { display: grid; gap: 6px; }
-.ds-tema-opt { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 8px 0 14px; border: 0; border-radius: var(--radius-item); background: var(--pv-bg); color: var(--pv-text); font: 600 14px var(--sans); letter-spacing: -.01em; text-align: left; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 0 0 1px var(--line-strong); }
-.ds-tema-opt[aria-checked="true"] { box-shadow: 0 0 0 2px var(--tile-bg), 0 0 0 4px var(--text); }
-.ds-tema-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--tile-bg), 0 0 0 4px var(--cyan-night); }
-.ds-tema-use { margin-left: auto; padding: 6px 10px; border-radius: var(--radius-detail); background: var(--pv-acc); color: var(--pv-ink); font: 600 11px var(--sans); white-space: nowrap; }
-.ds-tema-use > span + span, .ds-tema-opt[aria-checked="true"] .ds-tema-use > span:first-child { display: none; }
-.ds-tema-opt[aria-checked="true"] .ds-tema-use > span + span { display: inline; }
-@media (hover: hover) { .ds-tema-opt:hover .ds-tema-use { filter: brightness(1.08); } }
+/* ── Selector de tema (§96 · beta, v1.2.8.115) ── */
+/* Preferencias › Apariencia: el modo arriba, con íconos, y una lista de temas.
+   El tema vale para los dos modos: el modo cambia entre su versión clara y su
+   versión oscura. Cada tema es solo su nombre: al tocar, la app de atrás
+   cambia, y esa es la vista previa. El elegido dice «En uso». La conducta la
+   pone yiqi-runtime.js por delegación sobre [data-tema-opcion]. */
+.ds-tema-list { display: grid; gap: 2px; }
+.ds-tema-opt { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--radius-item); background: transparent; color: var(--text); font: 500 14px var(--sans); text-align: left; cursor: pointer; touch-action: manipulation; }
+@media (hover: hover) { .ds-tema-opt:hover { background: var(--bg-soft); } }
+.ds-tema-opt[aria-checked="true"] { background: var(--bg-soft); font-weight: 600; }
+.ds-tema-opt:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.ds-tema-use { display: none; margin-left: auto; font: 500 12px var(--sans); color: var(--muted); }
+.ds-tema-opt[aria-checked="true"] .ds-tema-use { display: inline; }
+.ds-tema-use > span:first-child { display: none; }
 /* Modo con íconos: sol, luna y pantalla, con aria-label y title. */
 .ds-modo .range-btn { width: 40px; padding: 6px 0; justify-content: center; }
 /* Panel lateral: el diálogo de Apariencia se abre a la derecha y deja ver la
@@ -6745,16 +6683,3 @@ html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
   .modal-backdrop--side { align-items: flex-end; }
   .modal-backdrop--side .modal-panel { width: 100%; height: auto; max-height: 88dvh; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
 }
-/* Colores de cada franja: valores fijos de cada tema (la excepción a "siempre
-   tokens": la muestra tiene que verse igual con cualquier tema activo). */
-.ds-tema-opt[data-pv="yiqi-dia"] { --pv-bg: #e9e7e1; --pv-elev: #f1efec; --pv-card: #f6f5f3; --pv-text: #17191c; --pv-muted: #5a5b5b; --pv-acc: #009fc7; --pv-soft: #c8dddd; --pv-ink: #17191c; --pv-line: #c9c8c3; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-opt[data-pv="yiqi-noche"] { --pv-bg: #0a0a0b; --pv-elev: #111112; --pv-card: #19191a; --pv-text: #f3f5f7; --pv-muted: #a8aaab; --pv-acc: #00ccff; --pv-soft: #082d37; --pv-ink: #0a0a0b; --pv-line: #2d2d2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-opt[data-pv="kraft-dia"] { --pv-bg: #ece5d9; --pv-elev: #f3eee6; --pv-card: #f7f5f0; --pv-text: #2a2116; --pv-muted: #686054; --pv-acc: #2a2116; --pv-soft: #d1cabe; --pv-ink: #ffffff; --pv-line: #cfc8bc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-opt[data-pv="kraft-noche"] { --pv-bg: #1f1a13; --pv-elev: #26211a; --pv-card: #2c2821; --pv-text: #f0e6d4; --pv-muted: #ada596; --pv-acc: #f0e6d4; --pv-soft: #453f36; --pv-ink: #1f1a13; --pv-line: #3e3930; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-opt[data-pv="plasma-dia"] { --pv-bg: #efe8ee; --pv-elev: #f5f0f4; --pv-card: #f9f6f8; --pv-text: #2a1a2a; --pv-muted: #695c69; --pv-acc: #7a3b69; --pv-soft: #dfd0db; --pv-ink: #ffffff; --pv-line: #d1c9d1; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-opt[data-pv="plasma-noche"] { --pv-bg: #1c1220; --pv-elev: #231927; --pv-card: #2a202d; --pv-text: #f2eaf1; --pv-muted: #aea5ae; --pv-acc: #d08bc0; --pv-soft: #3c283d; --pv-ink: #1c1220; --pv-line: #3c323f; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-opt[data-pv="neutro-dia"] { --pv-bg: #ededed; --pv-elev: #f3f3f3; --pv-card: #f8f8f8; --pv-text: #141414; --pv-muted: #595959; --pv-acc: #141414; --pv-soft: #cfcfcf; --pv-ink: #ffffff; --pv-line: #cccccc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-opt[data-pv="neutro-noche"] { --pv-bg: #121212; --pv-elev: #191919; --pv-card: #202020; --pv-text: #ededed; --pv-muted: #a7a7a7; --pv-acc: #ededed; --pv-soft: #393939; --pv-ink: #121212; --pv-line: #333333; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-opt[data-pv="volt-noche"] { --pv-bg: #09090b; --pv-elev: #101012; --pv-card: #18181a; --pv-text: #f4f4f5; --pv-muted: #a9a9aa; --pv-acc: #caf04c; --pv-soft: #2c3317; --pv-ink: #09090b; --pv-line: #2c2c2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-opt[data-pv="alto-contraste-dia"] { --pv-bg: #ffffff; --pv-elev: #ffffff; --pv-card: #ffffff; --pv-text: #000000; --pv-muted: #525252; --pv-acc: #005a73; --pv-soft: #dbe8eb; --pv-ink: #ffffff; --pv-line: #d9d9d9; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-opt[data-pv="alto-contraste-noche"] { --pv-bg: #000000; --pv-elev: #080808; --pv-card: #0f0f0f; --pv-text: #ffffff; --pv-muted: #adadad; --pv-acc: #00ccff; --pv-soft: #00252e; --pv-ink: #000000; --pv-line: #262626; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }

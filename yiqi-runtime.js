@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.111
+ * YiQi Runtime — v1.2.8.115
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -10,8 +10,9 @@
  *   YiQi.getTheme()           — preferencia guardada
  *   YiQi.resolveTheme(v)      — resuelve 'system' al tema real del OS
  *   YiQi.cycleTheme()         — avanza Oscuro → Sistema → Claro → Oscuro
- *   YiQi.setTema({dia,noche}) — beta: tema de día y de noche (data-tema)
- *   YiQi.getTemas()           — beta: {dia, noche} guardados
+ *   YiQi.setTema(nombre)      — beta: tema para los dos modos (data-tema)
+ *   YiQi.getTema()            — beta: tema guardado
+ *   <yiqi-apariencia>         — beta: el panel, en components/apariencia.js
  *   YiQi.upgradeThemeToggles()— shim: cambia el toggle de 3 pasos por el de 1
  *   YiQi.toggleTheme()        — alterna claro/oscuro (atajo ⌘⇧L / Ctrl+Shift+L)
  *   YiQi.shortcuts.enabled(id)— ¿el atajo está prendido? ('theme', 'menu'…)
@@ -98,60 +99,52 @@
     applyTema();
   }
 
-  /* ── Temas · beta (v1.2.8.107) ─────────────────────────────────────
-     El usuario elige un tema de día y uno de noche (Preferencias ›
-     Apariencia). Se guardan en 'yiqi-tema' como {dia, noche}; al aplicar
-     el modo, se pone data-tema en <html> con el que corresponde. YiQi es
-     el DS tal cual: sin data-tema. Volt existe solo de noche. */
+  /* ── Temas · beta (v1.2.8.115) ─────────────────────────────────────
+     El usuario elige un tema (Preferencias › Apariencia) y el modo claro u
+     oscuro cambia entre la versión clara y la oscura de ese mismo tema. Se
+     guarda en 'yiqi-tema' y se pone en <html> como data-tema. YiQi es el DS
+     tal cual: sin data-tema. */
   var TEMA_KEY = 'yiqi-tema';
-  var TEMAS = {
-    dia:   ['yiqi', 'kraft', 'plasma', 'neutro', 'alto-contraste'],
-    noche: ['yiqi', 'kraft', 'plasma', 'neutro', 'volt', 'alto-contraste']
-  };
-  function getTemas() {
-    var t = {};
-    try { t = JSON.parse(localStorage.getItem(TEMA_KEY)) || {}; } catch (e) {}
-    return {
-      dia:   TEMAS.dia.indexOf(t.dia) >= 0 ? t.dia : 'yiqi',
-      noche: TEMAS.noche.indexOf(t.noche) >= 0 ? t.noche : 'yiqi'
-    };
+  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'plasma': 'Plasma', 'neutro': 'Neutro', 'volt': 'Volt' };
+  var TEMAS = ['yiqi', 'kraft', 'plasma', 'neutro', 'volt'];
+  function getTema() {
+    var v = null;
+    try { v = localStorage.getItem(TEMA_KEY); } catch (e) {}
+    /* Hasta v1.2.8.114 se guardaba {dia, noche}: se toma el de noche. */
+    if (v && v.charAt(0) === '{') { try { var o = JSON.parse(v); v = o.noche || o.dia; } catch (e) { v = null; } }
+    return TEMAS.indexOf(v) >= 0 ? v : 'yiqi';
   }
   function applyTema() {
-    var html = document.documentElement, t = getTemas();
-    var tema = html.dataset.theme === 'light' ? t.dia : t.noche;
+    var html = document.documentElement, tema = getTema();
     if (tema === 'yiqi') html.removeAttribute('data-tema'); else html.dataset.tema = tema;
   }
   function syncTemaPicker(root) {
-    var t = getTemas();
-    (root || document).querySelectorAll('[data-tema-dia], [data-tema-noche]').forEach(function (b) {
-      var esDia = b.hasAttribute('data-tema-dia');
-      b.setAttribute('aria-checked', String((esDia ? b.dataset.temaDia : b.dataset.temaNoche) === (esDia ? t.dia : t.noche)));
+    var t = getTema();
+    (root || document).querySelectorAll('[data-tema-opcion]').forEach(function (b) {
+      b.setAttribute('aria-checked', String(b.dataset.temaOpcion === t));
     });
   }
-  /** Fija el tema de día y/o el de noche. setTema({dia:'kraft'}) */
+  /** Fija el tema: setTema('kraft'). Vale para los dos modos. */
   function setTema(v) {
-    var t = getTemas();
-    if (v && TEMAS.dia.indexOf(v.dia) >= 0) t.dia = v.dia;
-    if (v && TEMAS.noche.indexOf(v.noche) >= 0) t.noche = v.noche;
-    try { localStorage.setItem(TEMA_KEY, JSON.stringify(t)); } catch (e) {}
+    if (TEMAS.indexOf(v) < 0) return;
+    try { localStorage.setItem(TEMA_KEY, v); } catch (e) {}
     applyTema();
     syncTemaPicker();
-    try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: t })); } catch (e) {}
+    try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: { tema: v } })); } catch (e) {}
   }
-  /* Al tocar se aplica y se guarda. Si el tema es del otro modo, la app pasa
-     a ese modo para que se vea. Un [data-tema-saved] cercano avisa «Guardado». */
+  /* Al tocar se aplica y se guarda. Un [data-tema-saved] cercano avisa «Guardado». */
   document.addEventListener('click', function (ev) {
-    var b = ev.target.closest && ev.target.closest('[data-tema-dia], [data-tema-noche]');
+    var b = ev.target.closest && ev.target.closest('[data-tema-opcion]');
     if (!b) return;
-    var dia = b.hasAttribute('data-tema-dia');
-    if (dia) setTema({ dia: b.dataset.temaDia }); else setTema({ noche: b.dataset.temaNoche });
-    var modo = dia ? 'light' : 'dark';
-    if (document.documentElement.dataset.theme !== modo) setTheme(modo);
-    var scope = b.closest('.modal-panel, .card, section') || document;
+    setTema(b.dataset.temaOpcion);
+    var scope = b.closest('yiqi-apariencia, .modal-panel, .card, section') || document;
     var aviso = scope.querySelector('[data-tema-saved]');
     if (aviso) { aviso.textContent = 'Guardado'; clearTimeout(aviso._t); aviso._t = setTimeout(function () { aviso.textContent = ''; }, 2000); }
   });
   document.addEventListener('DOMContentLoaded', function () { syncTemaPicker(); });
+  /* El tema se pone una vez y vale para los dos modos; se vuelve a aplicar
+     si cambia data-theme por si otra pieza lo hubiera quitado. */
+  new MutationObserver(applyTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
 
   /** Marca el botón activo en el toggle (.theme-opt[data-val]) y sincroniza
@@ -1163,8 +1156,9 @@
 
     /* Temas · beta */
     setTema:      setTema,
-    getTemas:     getTemas,
+    getTema:      getTema,
     temas:        TEMAS,
+    temaNombres:  TEMA_NOMBRES,
 
     cycleTheme:   cycleTheme,
     toggleTheme:  toggleTheme,
@@ -1195,7 +1189,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.111',
+    version: '1.2.8.115',
   };
 
 }(window));

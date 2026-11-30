@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.111
+# YiQi Design System — Guía maestra v1.2.8.115
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3827,33 +3827,27 @@ con el resumen en `.ds-chat-tool-res`; `confirm_required` → `.ds-chat-confirm[
 `.is-streaming` y `aria-busy`.
 
 
-## 72. Temas de día y de noche *(beta en v1.2.8.107)*
+## 72. Temas *(beta desde v1.2.8.107; un tema para los dos modos desde v1.2.8.115)*
 
-En Preferencias › Apariencia el usuario elige un tema para el modo claro y otro para el oscuro. El modo se sigue eligiendo en el menú de la cuenta. Beta: en prueba en Analytics Pro, no se anuncia a las apps.
+En Preferencias › Apariencia el usuario elige un tema, y el modo (claro, oscuro o sistema) cambia entre la versión clara y la oscura de ese mismo tema. Beta: en prueba en Analytics Pro, no se anuncia a las apps.
 
-| Tema | Día | Noche | Acento |
-|---|---|---|---|
-| YiQi | ✓ | ✓ | Cian (el DS tal cual, sin `data-tema`) |
-| Kraft | ✓ | ✓ | Sin color: la misma tinta |
-| Plasma | ✓ | ✓ | Violeta oscuro con acento rosado (antes «Ciruela») |
-| Neutro | ✓ | ✓ | Sin color |
-| Volt | — | ✓ | Lima eléctrica (antes «Lima») |
-| Alto contraste | ✓ | ✓ | Cian profundo; texto secundario y líneas más fuertes |
+| Tema | Claro | Oscuro |
+|---|---|---|
+| YiQi | El DS tal cual, sin `data-tema` | El DS tal cual |
+| Kraft | Papel `#ece5d9`, acento en la tinta | Marrón oscuro, acento en la tinta |
+| Plasma | Violeta claro, acento ciruela | Violeta oscuro, acento rosado |
+| Neutro | Gris, acento en la tinta | Gris oscuro, acento en la tinta |
+| Volt | Neutro, acento violeta eléctrico `#5b3cff` | Negro, acento lima `#caf04c` |
 
 **Reglas**
 - El acento nunca es rojo, ámbar ni verde: son los estados, y los estados no cambian con el tema.
-- La Q del logo sigue cian (`.yqs`) en todos los temas.
-- Los valores viven en `styles.css` como bloques fijos `html[data-tema="…"]`, generados desde el banco de pruebas. No se edita un valor suelto.
+- Si un acento no se lee sobre claro, cambia de color en vez de oscurecerse (Volt: lima de noche, violeta de día).
+- La Q del logo sigue cian en todos los temas.
+- Los valores viven en `styles.css` como bloques fijos `html[data-tema="…"]`. No se edita un valor suelto.
 
-```html
-<div class="ds-tema-list" role="radiogroup" aria-label="Tema de día">
-  <button class="ds-tema-opt" type="button" role="radio" aria-checked="false" data-tema-dia="kraft" data-pv="kraft-dia">Kraft<span class="ds-tema-use" aria-hidden="true"><span>Usar</span><span>En uso</span></span></button>
-</div>
-```
+**Panel.** Apariencia lleva arriba el modo con íconos (`.range-filter.ds-modo`) y debajo la lista de temas (`.ds-tema-list`): cada tema es solo su nombre (`.ds-tema-opt[data-tema-opcion]`) y la app es la vista previa. El elegido lleva fondo `--bg-soft` y la marca «En uso». Al tocar se aplica y se guarda. En Analytics Pro va en un panel lateral (`.modal-backdrop--side`); en me2, como pestaña «Apariencia» de Preferencias, y la fila «Tema» sale del menú de la cuenta.
 
-**Panel (v1.2.8.110).** Apariencia se abre desde Preferencias, en el menú de la cuenta, en un panel lateral (`.modal-backdrop--side`) que deja ver la app. Arriba va el modo con íconos (`.range-filter.ds-modo`: sol, luna, pantalla); debajo, dos listas (`.ds-tema-list`). Cada tema es una franja pintada con su propio tema (`.ds-tema-opt[data-pv]`): su fondo, su nombre en su tinta y un botón en su acento (`.ds-tema-use`) que dice «Usar», o «En uso» en el elegido. Al tocar se aplica y se guarda; si el tema es del otro modo, la app pasa a ese modo. Abajo, `.ds-prefs-foot` con el aviso `[data-tema-saved]` y «Listo». Se cierra con Listo, la ×, Esc o un toque afuera.
+**Componente.** En una app con `styles.css` y `yiqi-runtime.js` del CDN: `<yiqi-apariencia></yiqi-apariencia>` más `<script src="https://diguardia.github.io/yiqi-imagen/components/apariencia.js" defer></script>`. Los temas y sus nombres salen de `YiQi.temas` y `YiQi.temaNombres`: un tema, un nombre o un color nuevos se cambian en yiqi-imagen y llegan solos. Sin el componente: `YiQi.setTema('kraft')`.
 
-Con `yiqi-runtime.js` cargado no hace falta JavaScript propio: guarda la elección en `localStorage` (`yiqi-tema`) y pone `data-tema` en `<html>`. Sin el runtime: `YiQi.setTema({dia: 'kraft', noche: 'volt'})`.
-
-*YiQi ERP · Design System v1.2.8.111 · Última actualización: 30/11/2026*
+*YiQi ERP · Design System v1.2.8.115 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
