@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.109";
+  --ds-version: "1.2.8.110";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6716,46 +6716,27 @@ html[data-tema]:not([data-theme="light"]) path[d^="M57.91"] { fill: #00ccff; }
 html[data-tema][data-theme="light"] .yqs,
 html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
 
-/* ── Selector de tema (§96 · beta, v1.2.8.108) ── */
-/* Preferencias › Apariencia: modo arriba y dos grillas, tema de día y tema de
-   noche. Cada opción es la app en miniatura con los colores reales del tema.
-   Se aplica y se guarda al tocar, sin botón Guardar. La conducta la pone
-   yiqi-runtime.js por delegación sobre [data-tema-dia] y [data-tema-noche]. */
-.ds-tema-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
-.ds-tema-opt { display: grid; gap: 4px; padding: 6px; border: 0; border-radius: var(--radius-card); background: transparent; color: var(--text); font: 500 13px var(--sans); text-align: left; cursor: pointer; touch-action: manipulation; }
-@media (hover: hover) { .ds-tema-opt:hover { background: var(--bg-soft); } }
-.ds-tema-opt[aria-checked="true"] { background: var(--bg-soft); }
-.ds-tema-opt:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-.ds-tema-name { display: flex; align-items: center; gap: 6px; padding: 4px 4px 0; font-weight: 600; }
-.ds-tema-desc { padding: 0 4px 2px; font: 400 12px/1.4 var(--sans); color: var(--muted); }
-.ds-tema-opt[aria-checked="true"] .ds-tema-name::after { content: ""; margin-left: auto; width: 14px; height: 14px; background: var(--cyan); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center/contain no-repeat; }
-/* Vista previa: la app en miniatura (barra, riel, tarjeta, gráfico, botón y estados). */
-.ds-tema-pv { display: grid; grid-template-rows: 18px 1fr; height: 132px; border-radius: var(--radius-item); overflow: hidden; background: var(--pv-bg); color: var(--pv-text); box-shadow: inset 0 0 0 1px var(--line-strong); }
-.ds-tema-pv .pv-top { display: flex; align-items: center; padding: 0 8px; background: var(--pv-elev); font: 800 9px var(--sans); letter-spacing: -.02em; }
-.ds-tema-pv .pv-top i { font-style: normal; color: var(--pv-q); }
-.ds-tema-pv .pv-top::after { content: ""; margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: var(--pv-soft); }
-.ds-tema-pv .pv-body { display: grid; grid-template-columns: 20px minmax(0, 1fr); }
-.ds-tema-pv .pv-rail { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-top: 8px; background: var(--pv-elev); }
-.ds-tema-pv .pv-rail i { width: 10px; height: 10px; border-radius: var(--radius-hairline); background: var(--pv-line); }
-.ds-tema-pv .pv-rail i:first-child { background: var(--pv-soft); }
-.ds-tema-pv .pv-main { display: grid; gap: 6px; align-content: start; padding: 8px; min-width: 0; }
-.ds-tema-pv .pv-card { display: grid; gap: 2px; padding: 6px 8px; border-radius: var(--radius-detail); background: var(--pv-card); }
-.ds-tema-pv .pv-card small { font: 600 6.5px var(--mono); letter-spacing: .08em; color: var(--pv-muted); }
-.ds-tema-pv .pv-card b { font: 700 14px var(--sans); letter-spacing: -.02em; }
-.ds-tema-pv .pv-bars { display: flex; align-items: flex-end; gap: 2px; height: 20px; }
-.ds-tema-pv .pv-bars i { flex: 1; border-radius: var(--radius-hairline); background: var(--pv-acc); opacity: .4; }
-.ds-tema-pv .pv-bars i:nth-child(1) { height: 40%; } .ds-tema-pv .pv-bars i:nth-child(2) { height: 55%; } .ds-tema-pv .pv-bars i:nth-child(3) { height: 48%; }
-.ds-tema-pv .pv-bars i:nth-child(4) { height: 68%; } .ds-tema-pv .pv-bars i:nth-child(5) { height: 80%; } .ds-tema-pv .pv-bars i:nth-child(6) { height: 100%; opacity: 1; }
-.ds-tema-pv .pv-row { display: flex; gap: 4px; align-items: center; min-width: 0; overflow: hidden; }
-.ds-tema-pv .pv-row span { flex: none; font: 600 7px var(--sans); border-radius: var(--radius-pill); padding: 2px 5px; }
-.ds-tema-pv .pv-row .pv-btn { font-size: 7.5px; border-radius: var(--radius-detail); padding: 3px 6px; background: var(--pv-acc); color: var(--pv-ink); }
-.ds-tema-pv .pv-ok { color: var(--pv-ok); background: var(--pv-ok-bg); }
-.ds-tema-pv .pv-bad { color: var(--pv-bad); background: var(--pv-bad-bg); }
+/* ── Selector de tema (§96 · beta, v1.2.8.110) ── */
+/* Preferencias › Apariencia: el modo arriba, con íconos, y dos listas, tema de
+   día y tema de noche. Cada opción es una franja pintada con su propio tema:
+   su fondo, su nombre en su tinta y un botón en su acento que dice «Usar»
+   («En uso» en el elegido). Se aplica y se guarda al tocar. La conducta la
+   pone yiqi-runtime.js por delegación sobre [data-tema-dia] y [data-tema-noche]. */
+.ds-tema-list { display: grid; gap: 6px; }
+.ds-tema-opt { display: flex; align-items: center; gap: 10px; width: 100%; height: 46px; padding: 0 8px 0 14px; border: 0; border-radius: var(--radius-item); background: var(--pv-bg); color: var(--pv-text); font: 600 14px var(--sans); letter-spacing: -.01em; text-align: left; cursor: pointer; touch-action: manipulation; box-shadow: inset 0 0 0 1px var(--line-strong); }
+.ds-tema-opt[aria-checked="true"] { box-shadow: 0 0 0 2px var(--tile-bg), 0 0 0 4px var(--text); }
+.ds-tema-opt:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--tile-bg), 0 0 0 4px var(--cyan-night); }
+.ds-tema-use { margin-left: auto; padding: 6px 10px; border-radius: var(--radius-detail); background: var(--pv-acc); color: var(--pv-ink); font: 600 11px var(--sans); white-space: nowrap; }
+.ds-tema-use > span + span, .ds-tema-opt[aria-checked="true"] .ds-tema-use > span:first-child { display: none; }
+.ds-tema-opt[aria-checked="true"] .ds-tema-use > span + span { display: inline; }
+@media (hover: hover) { .ds-tema-opt:hover .ds-tema-use { filter: brightness(1.08); } }
+/* Modo con íconos: sol, luna y pantalla, con aria-label y title. */
+.ds-modo .range-btn { width: 40px; padding: 6px 0; justify-content: center; }
 /* Panel lateral: el diálogo de Apariencia se abre a la derecha y deja ver la
    app, para que el cambio se vea al tocar. En el celular, hoja desde abajo.
    Se cierra con «Listo», la ×, Esc o un toque afuera. */
 .modal-backdrop--side { justify-content: flex-end; align-items: stretch; padding: 0; background: transparent; }
-.modal-backdrop--side .modal-panel { display: flex; flex-direction: column; gap: 18px; width: min(440px, 100%); height: 100%; max-height: 100%; overflow-y: auto; border-radius: var(--radius-panel) 0 0 var(--radius-panel); box-shadow: var(--shadow-lg); }
+.modal-backdrop--side .modal-panel { display: flex; flex-direction: column; gap: 18px; width: min(420px, 100%); height: 100%; max-height: 100%; overflow-y: auto; border-radius: var(--radius-panel) 0 0 var(--radius-panel); box-shadow: var(--shadow-lg); }
 .ds-panel-close { width: 32px; height: 32px; padding: 0; display: grid; place-items: center; font-size: 20px; line-height: 1; }
 .ds-prefs-foot { position: sticky; bottom: -22px; display: flex; align-items: center; gap: 12px; margin: auto -22px -22px; padding: 14px 22px; background: var(--tile-bg); }
 .ds-prefs-foot .btn { margin-left: auto; }
@@ -6764,16 +6745,16 @@ html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
   .modal-backdrop--side { align-items: flex-end; }
   .modal-backdrop--side .modal-panel { width: 100%; height: auto; max-height: 88dvh; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
 }
-/* Vistas previas: valores fijos de cada tema (la excepción a "siempre tokens":
-   una muestra tiene que verse igual con cualquier tema activo). */
-.ds-tema-pv[data-pv="yiqi-dia"] { --pv-bg: #e9e7e1; --pv-elev: #f1efec; --pv-card: #f6f5f3; --pv-text: #17191c; --pv-muted: #5a5b5b; --pv-acc: #009fc7; --pv-soft: #c8dddd; --pv-ink: #17191c; --pv-line: #c9c8c3; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-pv[data-pv="yiqi-noche"] { --pv-bg: #0a0a0b; --pv-elev: #111112; --pv-card: #19191a; --pv-text: #f3f5f7; --pv-muted: #a8aaab; --pv-acc: #00ccff; --pv-soft: #082d37; --pv-ink: #0a0a0b; --pv-line: #2d2d2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="kraft-dia"] { --pv-bg: #ece5d9; --pv-elev: #f3eee6; --pv-card: #f7f5f0; --pv-text: #2a2116; --pv-muted: #686054; --pv-acc: #2a2116; --pv-soft: #d1cabe; --pv-ink: #ffffff; --pv-line: #cfc8bc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-pv[data-pv="kraft-noche"] { --pv-bg: #1f1a13; --pv-elev: #26211a; --pv-card: #2c2821; --pv-text: #f0e6d4; --pv-muted: #ada596; --pv-acc: #f0e6d4; --pv-soft: #453f36; --pv-ink: #1f1a13; --pv-line: #3e3930; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="plasma-dia"] { --pv-bg: #efe8ee; --pv-elev: #f5f0f4; --pv-card: #f9f6f8; --pv-text: #2a1a2a; --pv-muted: #695c69; --pv-acc: #7a3b69; --pv-soft: #dfd0db; --pv-ink: #ffffff; --pv-line: #d1c9d1; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-pv[data-pv="plasma-noche"] { --pv-bg: #1c1220; --pv-elev: #231927; --pv-card: #2a202d; --pv-text: #f2eaf1; --pv-muted: #aea5ae; --pv-acc: #d08bc0; --pv-soft: #3c283d; --pv-ink: #1c1220; --pv-line: #3c323f; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="neutro-dia"] { --pv-bg: #ededed; --pv-elev: #f3f3f3; --pv-card: #f8f8f8; --pv-text: #141414; --pv-muted: #595959; --pv-acc: #141414; --pv-soft: #cfcfcf; --pv-ink: #ffffff; --pv-line: #cccccc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-pv[data-pv="neutro-noche"] { --pv-bg: #121212; --pv-elev: #191919; --pv-card: #202020; --pv-text: #ededed; --pv-muted: #a7a7a7; --pv-acc: #ededed; --pv-soft: #393939; --pv-ink: #121212; --pv-line: #333333; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="volt-noche"] { --pv-bg: #09090b; --pv-elev: #101012; --pv-card: #18181a; --pv-text: #f4f4f5; --pv-muted: #a9a9aa; --pv-acc: #caf04c; --pv-soft: #2c3317; --pv-ink: #09090b; --pv-line: #2c2c2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="alto-contraste-dia"] { --pv-bg: #ffffff; --pv-elev: #ffffff; --pv-card: #ffffff; --pv-text: #000000; --pv-muted: #525252; --pv-acc: #005a73; --pv-soft: #dbe8eb; --pv-ink: #ffffff; --pv-line: #d9d9d9; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
-.ds-tema-pv[data-pv="alto-contraste-noche"] { --pv-bg: #000000; --pv-elev: #080808; --pv-card: #0f0f0f; --pv-text: #ffffff; --pv-muted: #adadad; --pv-acc: #00ccff; --pv-soft: #00252e; --pv-ink: #000000; --pv-line: #262626; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+/* Colores de cada franja: valores fijos de cada tema (la excepción a "siempre
+   tokens": la muestra tiene que verse igual con cualquier tema activo). */
+.ds-tema-opt[data-pv="yiqi-dia"] { --pv-bg: #e9e7e1; --pv-elev: #f1efec; --pv-card: #f6f5f3; --pv-text: #17191c; --pv-muted: #5a5b5b; --pv-acc: #009fc7; --pv-soft: #c8dddd; --pv-ink: #17191c; --pv-line: #c9c8c3; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-opt[data-pv="yiqi-noche"] { --pv-bg: #0a0a0b; --pv-elev: #111112; --pv-card: #19191a; --pv-text: #f3f5f7; --pv-muted: #a8aaab; --pv-acc: #00ccff; --pv-soft: #082d37; --pv-ink: #0a0a0b; --pv-line: #2d2d2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+.ds-tema-opt[data-pv="kraft-dia"] { --pv-bg: #ece5d9; --pv-elev: #f3eee6; --pv-card: #f7f5f0; --pv-text: #2a2116; --pv-muted: #686054; --pv-acc: #2a2116; --pv-soft: #d1cabe; --pv-ink: #ffffff; --pv-line: #cfc8bc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-opt[data-pv="kraft-noche"] { --pv-bg: #1f1a13; --pv-elev: #26211a; --pv-card: #2c2821; --pv-text: #f0e6d4; --pv-muted: #ada596; --pv-acc: #f0e6d4; --pv-soft: #453f36; --pv-ink: #1f1a13; --pv-line: #3e3930; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+.ds-tema-opt[data-pv="plasma-dia"] { --pv-bg: #efe8ee; --pv-elev: #f5f0f4; --pv-card: #f9f6f8; --pv-text: #2a1a2a; --pv-muted: #695c69; --pv-acc: #7a3b69; --pv-soft: #dfd0db; --pv-ink: #ffffff; --pv-line: #d1c9d1; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-opt[data-pv="plasma-noche"] { --pv-bg: #1c1220; --pv-elev: #231927; --pv-card: #2a202d; --pv-text: #f2eaf1; --pv-muted: #aea5ae; --pv-acc: #d08bc0; --pv-soft: #3c283d; --pv-ink: #1c1220; --pv-line: #3c323f; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+.ds-tema-opt[data-pv="neutro-dia"] { --pv-bg: #ededed; --pv-elev: #f3f3f3; --pv-card: #f8f8f8; --pv-text: #141414; --pv-muted: #595959; --pv-acc: #141414; --pv-soft: #cfcfcf; --pv-ink: #ffffff; --pv-line: #cccccc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-opt[data-pv="neutro-noche"] { --pv-bg: #121212; --pv-elev: #191919; --pv-card: #202020; --pv-text: #ededed; --pv-muted: #a7a7a7; --pv-acc: #ededed; --pv-soft: #393939; --pv-ink: #121212; --pv-line: #333333; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+.ds-tema-opt[data-pv="volt-noche"] { --pv-bg: #09090b; --pv-elev: #101012; --pv-card: #18181a; --pv-text: #f4f4f5; --pv-muted: #a9a9aa; --pv-acc: #caf04c; --pv-soft: #2c3317; --pv-ink: #09090b; --pv-line: #2c2c2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
+.ds-tema-opt[data-pv="alto-contraste-dia"] { --pv-bg: #ffffff; --pv-elev: #ffffff; --pv-card: #ffffff; --pv-text: #000000; --pv-muted: #525252; --pv-acc: #005a73; --pv-soft: #dbe8eb; --pv-ink: #ffffff; --pv-line: #d9d9d9; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-opt[data-pv="alto-contraste-noche"] { --pv-bg: #000000; --pv-elev: #080808; --pv-card: #0f0f0f; --pv-text: #ffffff; --pv-muted: #adadad; --pv-acc: #00ccff; --pv-soft: #00252e; --pv-ink: #000000; --pv-line: #262626; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
