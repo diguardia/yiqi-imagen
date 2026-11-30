@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.107
+# YiQi Design System — Guía maestra v1.2.8.108
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3835,9 +3835,9 @@ En Preferencias › Apariencia el usuario elige un tema para el modo claro y otr
 |---|---|---|---|
 | YiQi | ✓ | ✓ | Cian (el DS tal cual, sin `data-tema`) |
 | Kraft | ✓ | ✓ | Sin color: la misma tinta |
-| Ciruela | ✓ | ✓ | Ciruela |
+| Plasma | ✓ | ✓ | Violeta oscuro con acento rosado (antes «Ciruela») |
 | Neutro | ✓ | ✓ | Sin color |
-| Lima | — | ✓ | Lima amarilla |
+| Volt | — | ✓ | Lima eléctrica (antes «Lima») |
 | Alto contraste | ✓ | ✓ | Cian profundo; texto secundario y líneas más fuertes |
 
 **Reglas**
@@ -3848,13 +3848,16 @@ En Preferencias › Apariencia el usuario elige un tema para el modo claro y otr
 ```html
 <div class="ds-tema-grid" role="radiogroup" aria-label="Tema de día">
   <button class="ds-tema-opt" type="button" role="radio" aria-checked="false" data-tema-dia="kraft">
-    <span class="ds-tema-pv" data-pv="kraft-dia"><b>Aa</b><span></span></span>
+    <span class="ds-tema-pv" data-pv="kraft-dia" aria-hidden="true">…</span>
     <span class="ds-tema-name">Kraft</span>
+    <span class="ds-tema-desc">Papel y tinta, sin color</span>
   </button>
 </div>
 ```
 
-Con `yiqi-runtime.js` cargado no hace falta JavaScript propio: guarda la elección en `localStorage` (`yiqi-tema`) y pone `data-tema` en `<html>`. Sin el runtime: `YiQi.setTema({dia: 'kraft', noche: 'lima'})`.
+**Panel (v1.2.8.108).** Apariencia se abre desde Preferencias, en el menú de la cuenta, en un panel lateral (`.modal-backdrop--side`) que deja ver la app. Arriba va el modo (claro, oscuro, sistema); debajo, las dos grillas. Al tocar un tema se aplica y se guarda, sin botón Guardar; si es del otro modo, la app pasa a ese modo. Abajo, `.ds-prefs-foot` con el aviso `[data-tema-saved]` («Guardado») y «Listo». Se cierra con Listo, la × (`.ds-panel-close`, 32 px), Esc o un toque afuera. Cada opción muestra la app en miniatura (`.ds-tema-pv`) y una línea de descripción (`.ds-tema-desc`).
 
-*YiQi ERP · Design System v1.2.8.107 · Última actualización: 30/11/2026*
+Con `yiqi-runtime.js` cargado no hace falta JavaScript propio: guarda la elección en `localStorage` (`yiqi-tema`) y pone `data-tema` en `<html>`. Sin el runtime: `YiQi.setTema({dia: 'kraft', noche: 'volt'})`.
+
+*YiQi ERP · Design System v1.2.8.108 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.107
+ * YiQi Runtime — v1.2.8.108
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -102,11 +102,11 @@
      El usuario elige un tema de día y uno de noche (Preferencias ›
      Apariencia). Se guardan en 'yiqi-tema' como {dia, noche}; al aplicar
      el modo, se pone data-tema en <html> con el que corresponde. YiQi es
-     el DS tal cual: sin data-tema. Lima existe solo de noche. */
+     el DS tal cual: sin data-tema. Volt existe solo de noche. */
   var TEMA_KEY = 'yiqi-tema';
   var TEMAS = {
-    dia:   ['yiqi', 'kraft', 'ciruela', 'neutro', 'alto-contraste'],
-    noche: ['yiqi', 'kraft', 'ciruela', 'neutro', 'lima', 'alto-contraste']
+    dia:   ['yiqi', 'kraft', 'plasma', 'neutro', 'alto-contraste'],
+    noche: ['yiqi', 'kraft', 'plasma', 'neutro', 'volt', 'alto-contraste']
   };
   function getTemas() {
     var t = {};
@@ -138,11 +138,18 @@
     syncTemaPicker();
     try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: t })); } catch (e) {}
   }
+  /* Al tocar se aplica y se guarda. Si el tema es del otro modo, la app pasa
+     a ese modo para que se vea. Un [data-tema-saved] cercano avisa «Guardado». */
   document.addEventListener('click', function (ev) {
     var b = ev.target.closest && ev.target.closest('[data-tema-dia], [data-tema-noche]');
     if (!b) return;
-    if (b.hasAttribute('data-tema-dia')) setTema({ dia: b.dataset.temaDia });
-    else setTema({ noche: b.dataset.temaNoche });
+    var dia = b.hasAttribute('data-tema-dia');
+    if (dia) setTema({ dia: b.dataset.temaDia }); else setTema({ noche: b.dataset.temaNoche });
+    var modo = dia ? 'light' : 'dark';
+    if (document.documentElement.dataset.theme !== modo) setTheme(modo);
+    var scope = b.closest('.modal-panel, .card, section') || document;
+    var aviso = scope.querySelector('[data-tema-saved]');
+    if (aviso) { aviso.textContent = 'Guardado'; clearTimeout(aviso._t); aviso._t = setTimeout(function () { aviso.textContent = ''; }, 2000); }
   });
   document.addEventListener('DOMContentLoaded', function () { syncTemaPicker(); });
 
@@ -1188,7 +1195,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.107',
+    version: '1.2.8.108',
   };
 
 }(window));
