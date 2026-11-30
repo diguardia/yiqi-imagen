@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.121
+ * YiQi Runtime — v1.2.8.122
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -105,14 +105,16 @@
      guarda en 'yiqi-tema' y se pone en <html> como data-tema. YiQi es el DS
      tal cual: sin data-tema. */
   var TEMA_KEY = 'yiqi-tema';
-  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'kraft-cian': 'Kraft Cian', 'plasma': 'Plasma', 'neutro': 'Neutro', 'volt': 'Volt' };
-  var TEMAS = ['yiqi', 'kraft', 'kraft-cian', 'plasma', 'neutro', 'volt'];
+  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'concreto': 'Concreto', 'acero': 'Acero', 'neutro': 'Neutro', 'silicio': 'Silicio', 'grafito': 'Grafito', 'plasma': 'Plasma', 'volt': 'Volt' };
+  /* Orden del menú: YiQi primero (predeterminado), después la familia del cian de más
+     cálido a más frío, y al final los de otro acento. */
+  var TEMAS = ['yiqi', 'kraft', 'concreto', 'acero', 'neutro', 'grafito', 'silicio', 'plasma', 'volt'];
   function getTema() {
     var v = null;
     try { v = localStorage.getItem(TEMA_KEY); } catch (e) {}
     /* Hasta v1.2.8.114 se guardaba {dia, noche}: se toma el de noche. */
     if (v && v.charAt(0) === '{') { try { var o = JSON.parse(v); v = o.noche || o.dia; } catch (e) { v = null; } }
-    if (v === 'kraft-azul') v = 'kraft-cian'; /* nombre anterior, hasta v1.2.8.119 */
+    if (v === 'kraft-azul' || v === 'kraft-cian') v = 'kraft'; /* nombres anteriores, hasta v1.2.8.121 */
     return TEMAS.indexOf(v) >= 0 ? v : 'yiqi';
   }
   function applyTema() {
@@ -1190,7 +1192,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.121',
+    version: '1.2.8.122',
   };
 
 }(window));

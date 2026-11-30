@@ -60,6 +60,8 @@
       Y.temas.forEach(function (k) {
         var b = el('button', { class: 'ds-tema-opt', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-tema-opcion': k });
         b.append(nombres[k] || k);
+        var pv = el('span', { class: 'ds-tema-pv', 'data-tema-pv': k, 'aria-hidden': 'true' }, nombres[k] || k);
+        b.appendChild(pv);
         var use = el('span', { class: 'ds-tema-use', 'aria-hidden': 'true' });
         use.append(el('span', {}, 'Usar'), el('span', {}, 'En uso'));
         b.appendChild(use);

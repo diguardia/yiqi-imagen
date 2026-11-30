@@ -43,7 +43,8 @@
   font-weight: 800; font-style: normal; font-display: swap;
 }
 
-:root {
+:root,
+[data-tema-pv] { /* [data-tema-pv]: vista previa de un tema en su botón (v1.2.8.122) */
   /* ════════════════════════════════════════════════════════════
      YiQi Design System — TOKENS CANÓNICOS (fuente única)
      No redefinir :root en páginas; consumir estos tokens vía var().
@@ -173,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.121";
+  --ds-version: "1.2.8.122";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -243,7 +244,8 @@
   --fs-input-touch:  16px;
 }
 
-html[data-theme="light"] {
+html[data-theme="light"],
+html[data-theme="light"] [data-tema-pv] {
   /* v1.2.8.90 — sin blanco puro. Las tarjetas y las superficies mas altas
      eran #ffffff; pasan a #fbfaf7 y toda la escala baja un paso para que la
      separacion quede igual que antes: tarjeta/lienzo 1.07, tarjeta/fondo
@@ -6399,85 +6401,25 @@ html:not([data-theme="light"]) .ds-chat-card { background: var(--tile-bg); }
    BETA: valores en prueba en Analytics Pro. No anunciar a las apps.
    Generado desde el banco de pruebas de paletas; no editar a mano un
    valor suelto sin regenerar el bloque. */
-/* Kraft · claro · texto 12.6 · acento 12.6 (v1.2.8.109: menos cálido) */
-html[data-tema="kraft"][data-theme="light"] {
-  --bg: #ece5d9;
-  --bg-elev: #f3eee6;
-  --bg-elev-2: #f7f5f0;
-  --card-bg: #f7f5f0;
-  --tile-bg: #f9f7f4;
-  --bg-soft: #dcd5c9;
-  --line: rgba(42,33,22,0.1);
-  --line-strong: rgba(42,33,22,0.16);
-  --text: #2a2116;
-  --muted: #686054;
-  --muted-2: #7b7368;
-  --cyan: #2a2116;
-  --accent-rgb: 42,33,22;
-  --cyan-soft: rgba(42,33,22,0.12);
-  --cyan-soft-2: rgba(42,33,22,0.18);
-  --cyan-label: rgba(42,33,22,0.6);
-  --cyan-night: #2a2116;
-  --text-cyan-muted: rgba(42,33,22,0.75);
-  --gridline: rgba(42,33,22,0.16);
-  --cyan-a12: rgba(42,33,22,0.12);
-  --cyan-a18: rgba(42,33,22,0.18);
-  --cyan-a22: rgba(42,33,22,0.22);
-  --cyan-a24: rgba(42,33,22,0.24);
-  --cyan-a25: rgba(42,33,22,0.25);
-  --cyan-a28: rgba(42,33,22,0.28);
-  --cyan-a38: rgba(42,33,22,0.38);
-  --cyan-chart-bar: rgba(42,33,22,0.55);
-  --cyan-chart-line: rgba(42,33,22,0.16);
-}
-/* Kraft · oscuro · texto 14.0 · acento 14.0 */
-html[data-tema="kraft"]:not([data-theme="light"]) {
-  --bg: #1f1a13;
-  --bg-elev: #26211a;
-  --bg-elev-2: #2c2821;
-  --card-bg: #2c2821;
-  --tile-bg: #332f28;
-  --bg-soft: #3c3730; /* v1.2.8.116: era #342e26, igual al fondo del panel; la opción elegida no se veía */
-  --line: rgba(240,230,212,0.1);
-  --line-strong: rgba(240,230,212,0.16);
-  --text: #f0e6d4;
-  --muted: #ada596;
-  --muted-2: #989083;
-  --cyan: #f0e6d4;
-  --accent-rgb: 240,230,212;
-  --cyan-soft: rgba(240,230,212,0.12);
-  --cyan-soft-2: rgba(240,230,212,0.18);
-  --cyan-label: rgba(240,230,212,0.6);
-  --cyan-night: #f0e6d4;
-  --text-cyan-muted: rgba(240,230,212,0.75);
-  --gridline: rgba(240,230,212,0.16);
-  --cyan-a12: rgba(240,230,212,0.12);
-  --cyan-a18: rgba(240,230,212,0.18);
-  --cyan-a22: rgba(240,230,212,0.22);
-  --cyan-a24: rgba(240,230,212,0.24);
-  --cyan-a25: rgba(240,230,212,0.25);
-  --cyan-a28: rgba(240,230,212,0.28);
-  --cyan-a38: rgba(240,230,212,0.38);
-  --cyan-chart-bar: rgba(240,230,212,0.55);
-  --cyan-chart-line: rgba(240,230,212,0.16);
-}
-/* Kraft Cian · claro · texto 12.6 (v1.2.8.117: el papel y la tinta de Kraft; v1.2.8.119: acento cian de YiQi; v1.2.8.120: pasa de Kraft Azul a Kraft Cian) */
-html[data-tema="kraft-cian"][data-theme="light"] {
+/* Kraft · claro · texto 13.7 (v1.2.8.122: tarjetas menos blancas, más papel; el fondo baja un poco para que sigan separándose) */
+html[data-tema="kraft"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="kraft"] {
   /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.119). */
-  --bg: #ece5d9;
-  --bg-elev: #f3eee6;
-  --bg-elev-2: #f7f5f0;
-  --card-bg: #f7f5f0;
-  --tile-bg: #f9f7f4;
-  --bg-soft: #dcd5c9;
+  --bg: #e7dfd1;
+  --bg-elev: #ede7dc;
+  --bg-elev-2: #f3eee4;
+  --card-bg: #f3eee4;
+  --tile-bg: #f6f2ea;
+  --bg-soft: #d9d0c1;
   --line: rgba(42,33,22,0.1);
   --line-strong: rgba(42,33,22,0.16);
   --text: #2a2116;
   --muted: #686054;
-  --muted-2: #7b7368;
+  --muted-2: #6f675c;
 }
-/* Kraft Cian · oscuro · texto 13.7 (papel menos saturado que Kraft: con el acento frío, el marrón se veía rojizo) */
-html[data-tema="kraft-cian"]:not([data-theme="light"]) {
+/* Kraft · oscuro · texto 13.7 (papel menos saturado que el Kraft de tinta: con el acento frío, el marrón se veía rojizo) */
+html[data-tema="kraft"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="kraft"] {
   /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.119). */
   --bg: #1c1a16;
   --bg-elev: #23211d;
@@ -6491,8 +6433,105 @@ html[data-tema="kraft-cian"]:not([data-theme="light"]) {
   --muted: #a8a49b;
   --muted-2: #948f87;
 }
+/* Concreto · claro · gris hormigón: más oscuro y más gris que YiQi, con un dejo cálido (v1.2.8.122) */
+html[data-tema="concreto"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="concreto"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #d3d1cc;
+  --bg-elev: #dbd9d4;
+  --bg-elev-2: #e6e4df;
+  --card-bg: #e6e4df;
+  --tile-bg: #edebe7;
+  --bg-soft: #c3c1bb;
+  --line: rgba(22,22,21,0.1);
+  --line-strong: rgba(22,22,21,0.16);
+  --text: #161615;
+  --muted: #4d4c48;
+  --muted-2: #5b5a55;
+}
+/* Concreto · oscuro · gris casi neutro con un dejo cálido; se separa de Acero por luz, no por calor (v1.2.8.122) */
+html[data-tema="concreto"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="concreto"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #262624;
+  --bg-elev: #2b2a28;
+  --bg-elev-2: #30302e;
+  --card-bg: #30302e;
+  --tile-bg: #383835;
+  --bg-soft: #45443f;
+  --line: rgba(245,243,236,0.1);
+  --line-strong: rgba(245,243,236,0.16);
+  --text: #f5f3ec;
+  --muted: #aeaba2;
+  --muted-2: #9b988f;
+}
+/* Silicio · claro · gris azulado, el reflejo de una oblea (v1.2.8.122) */
+html[data-tema="silicio"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="silicio"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #e0e6ee;
+  --bg-elev: #eaeef3;
+  --bg-elev-2: #f4f6f8;
+  --card-bg: #f4f6f8;
+  --tile-bg: #f8f9fb;
+  --bg-soft: #d1dae5;
+  --line: rgba(21,29,40,0.1);
+  --line-strong: rgba(21,29,40,0.16);
+  --text: #151d28;
+  --muted: #57606b;
+  --muted-2: #6a727c;
+}
+/* Silicio · oscuro · azul de oblea (v1.2.8.122) */
+html[data-tema="silicio"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="silicio"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #151d28;
+  --bg-elev: #1a2330;
+  --bg-elev-2: #1f2a37;
+  --card-bg: #1f2a37;
+  --tile-bg: #253141;
+  --bg-soft: #2c3b4e;
+  --line: rgba(226,231,238,0.1);
+  --line-strong: rgba(226,231,238,0.16);
+  --text: #e2e7ee;
+  --muted: #a0a7b1;
+  --muted-2: #8b939c;
+}
+/* Grafito · claro · frío atenuado (gris pizarra medio de noche) (v1.2.8.122) */
+html[data-tema="grafito"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="grafito"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #d6dbe2;
+  --bg-elev: #dfe3e9;
+  --bg-elev-2: #edf0f4;
+  --card-bg: #edf0f4;
+  --tile-bg: #f5f7fa;
+  --bg-soft: #c8cfd8;
+  --line: rgba(27,32,38,0.1);
+  --line-strong: rgba(27,32,38,0.16);
+  --text: #1b2026;
+  --muted: #4f5761;
+  --muted-2: #626b75;
+}
+/* Grafito · oscuro · gris lápiz, casi neutro y atenuado (v1.2.8.122) */
+html[data-tema="grafito"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="grafito"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #26282b;
+  --bg-elev: #2b2d31;
+  --bg-elev-2: #313338;
+  --card-bg: #313338;
+  --tile-bg: #383b40;
+  --bg-soft: #43464c;
+  --line: rgba(227,229,232,0.1);
+  --line-strong: rgba(227,229,232,0.16);
+  --text: #e3e5e8;
+  --muted: #a6a9ae;
+  --muted-2: #999ca1;
+}
 /* Plasma · claro · texto 13.6 · acento 6.6 */
-html[data-tema="plasma"][data-theme="light"] {
+html[data-tema="plasma"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="plasma"] {
   --bg: #efe8ee;
   --bg-elev: #f5f0f4;
   --bg-elev-2: #f9f6f8;
@@ -6503,7 +6542,7 @@ html[data-tema="plasma"][data-theme="light"] {
   --line-strong: rgba(42,26,42,0.16);
   --text: #2a1a2a;
   --muted: #695c69;
-  --muted-2: #7d717c;
+  --muted-2: #6f6670;
   --cyan: #7a3b69;
   --accent-rgb: 122,59,105;
   --cyan-soft: rgba(122,59,105,0.12);
@@ -6523,7 +6562,8 @@ html[data-tema="plasma"][data-theme="light"] {
   --cyan-chart-line: rgba(122,59,105,0.16);
 }
 /* Plasma · oscuro · texto 15.4 · acento 7.0 */
-html[data-tema="plasma"]:not([data-theme="light"]) {
+html[data-tema="plasma"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="plasma"] {
   --bg: #1c1220;
   --bg-elev: #231927;
   --bg-elev-2: #2a202d;
@@ -6553,8 +6593,10 @@ html[data-tema="plasma"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(208,139,192,0.55);
   --cyan-chart-line: rgba(208,139,192,0.16);
 }
-/* Neutro · claro · texto 15.7 · acento 15.7 */
-html[data-tema="neutro"][data-theme="light"] {
+/* Neutro · claro · texto 15.7 (v1.2.8.122: acento cian de YiQi en lugar de la tinta) */
+html[data-tema="neutro"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="neutro"] {
+  /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.122). */
   --bg: #ededed;
   --bg-elev: #f3f3f3;
   --bg-elev-2: #f8f8f8;
@@ -6566,62 +6608,63 @@ html[data-tema="neutro"][data-theme="light"] {
   --text: #141414;
   --muted: #595959;
   --muted-2: #6f6f6f;
-  --cyan: #141414;
-  --accent-rgb: 20,20,20;
-  --cyan-soft: rgba(20,20,20,0.12);
-  --cyan-soft-2: rgba(20,20,20,0.18);
-  --cyan-label: rgba(20,20,20,0.6);
-  --cyan-night: #141414;
-  --text-cyan-muted: rgba(20,20,20,0.75);
-  --gridline: rgba(20,20,20,0.16);
-  --cyan-a12: rgba(20,20,20,0.12);
-  --cyan-a18: rgba(20,20,20,0.18);
-  --cyan-a22: rgba(20,20,20,0.22);
-  --cyan-a24: rgba(20,20,20,0.24);
-  --cyan-a25: rgba(20,20,20,0.25);
-  --cyan-a28: rgba(20,20,20,0.28);
-  --cyan-a38: rgba(20,20,20,0.38);
-  --cyan-chart-bar: rgba(20,20,20,0.55);
-  --cyan-chart-line: rgba(20,20,20,0.16);
 }
-/* Neutro · oscuro · texto 16.0 · acento 16.0 */
-html[data-tema="neutro"]:not([data-theme="light"]) {
-  --bg: #121212;
-  --bg-elev: #191919;
-  --bg-elev-2: #202020;
-  --card-bg: #202020;
-  --tile-bg: #272727;
-  --bg-soft: #303030; /* v1.2.8.116: era #282828, igual al fondo del panel; la opción elegida no se veía */
+/* Neutro · oscuro · negro puro (v1.2.8.122: era el gris #121212, que pasa a Acero subido a #1f1f1f) */
+html[data-tema="neutro"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="neutro"] {
+  /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.122). */
+  --bg: #000000;
+  --bg-elev: #0a0a0a;
+  --bg-elev-2: #121212;
+  --card-bg: #121212;
+  --tile-bg: #1a1a1a;
+  --bg-soft: #262626;
+  --line: rgba(236,236,236,0.1);
+  --line-strong: rgba(236,236,236,0.16);
+  --text: #ececec; /* no blanco puro: sobre negro puro deja estela en OLED */
+  --muted: #a3a3a3;
+  --muted-2: #8c8c8c;
+}
+/* Acero · claro · gris puro, un escalón más oscuro que Neutro (v1.2.8.122) */
+html[data-tema="acero"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="acero"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #e2e2e2;
+  --bg-elev: #e9e9e9;
+  --bg-elev-2: #f3f3f3;
+  --card-bg: #f3f3f3;
+  --tile-bg: #f8f8f8;
+  --bg-soft: #d4d4d4;
+  --line: rgba(20,20,20,0.1);
+  --line-strong: rgba(20,20,20,0.16);
+  --text: #141414;
+  --muted: #545454;
+  --muted-2: #666666;
+}
+/* Acero · oscuro · gris puro medio, el de Dark Modern (v1.2.8.122) */
+html[data-tema="acero"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="acero"] {
+  /* Sin tokens de acento: hereda el cian de YiQi. */
+  --bg: #1f1f1f;
+  --bg-elev: #242424;
+  --bg-elev-2: #2a2a2a;
+  --card-bg: #2a2a2a;
+  --tile-bg: #313131;
+  --bg-soft: #3b3b3b;
   --line: rgba(237,237,237,0.1);
   --line-strong: rgba(237,237,237,0.16);
   --text: #ededed;
-  --muted: #a7a7a7;
-  --muted-2: #919191;
-  --cyan: #ededed;
-  --accent-rgb: 237,237,237;
-  --cyan-soft: rgba(237,237,237,0.12);
-  --cyan-soft-2: rgba(237,237,237,0.18);
-  --cyan-label: rgba(237,237,237,0.6);
-  --cyan-night: #ededed;
-  --text-cyan-muted: rgba(237,237,237,0.75);
-  --gridline: rgba(237,237,237,0.16);
-  --cyan-a12: rgba(237,237,237,0.12);
-  --cyan-a18: rgba(237,237,237,0.18);
-  --cyan-a22: rgba(237,237,237,0.22);
-  --cyan-a24: rgba(237,237,237,0.24);
-  --cyan-a25: rgba(237,237,237,0.25);
-  --cyan-a28: rgba(237,237,237,0.28);
-  --cyan-a38: rgba(237,237,237,0.38);
-  --cyan-chart-bar: rgba(237,237,237,0.55);
-  --cyan-chart-line: rgba(237,237,237,0.16);
+  --muted: #a8a8a8;
+  --muted-2: #969696;
 }
 /* Volt · claro · texto 18.1 · acento 5.4 (v1.2.8.115: de día el lima pasa a violeta eléctrico; un amarillo no se lee sobre claro) */
-html[data-tema="volt"][data-theme="light"] {
-  --bg: #f4f4f6;
-  --bg-elev: #f8f8f9;
-  --bg-elev-2: #fbfbfb;
-  --card-bg: #fbfbfb;
-  --tile-bg: #fcfcfc;
+html[data-tema="volt"][data-theme="light"],
+html[data-theme="light"] [data-tema-pv="volt"] {
+  --bg: #eeeef2;
+  --bg-elev: #f5f5f8;
+  --bg-elev-2: #fdfdfe;
+  --card-bg: #fdfdfe;
+  --tile-bg: #ffffff;
   --bg-soft: #e1e1e3;
   --line: rgba(9,9,11,0.1);
   --line-strong: rgba(9,9,11,0.16);
@@ -6647,7 +6690,8 @@ html[data-tema="volt"][data-theme="light"] {
   --cyan-chart-line: rgba(91,60,255,0.16);
 }
 /* Volt · oscuro · texto 18.1 · acento 15.2 */
-html[data-tema="volt"]:not([data-theme="light"]) {
+html[data-tema="volt"]:not([data-theme="light"]),
+html:not([data-theme="light"]) [data-tema-pv="volt"] {
   --bg: #09090b;
   --bg-elev: #101012;
   --bg-elev-2: #18181a;
@@ -6677,11 +6721,16 @@ html[data-tema="volt"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(202,240,76,0.55);
   --cyan-chart-line: rgba(202,240,76,0.16);
 }
-/* Gráficos de noche con el cian de la marca (YiQi y Kraft Cian): #00ccff
+/* Gráficos de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio): #00ccff
    en barras, líneas y tortas encandila sobre fondo oscuro. Los gráficos usan
    un cian más apagado; botones, links y la Q siguen con --cyan. (v1.2.8.121) */
 html:not([data-tema]):not([data-theme="light"]),
-html[data-tema="kraft-cian"]:not([data-theme="light"]) {
+html[data-tema="kraft"]:not([data-theme="light"]),
+html[data-tema="concreto"]:not([data-theme="light"]),
+html[data-tema="acero"]:not([data-theme="light"]),
+html[data-tema="neutro"]:not([data-theme="light"]),
+html[data-tema="silicio"]:not([data-theme="light"]),
+html[data-tema="grafito"]:not([data-theme="light"]) {
   --chart-accent: #41adc8;
   --cyan-chart-bar: rgba(65,173,200,0.55);
   --cyan-chart-line: rgba(65,173,200,0.16);
@@ -6705,6 +6754,14 @@ html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
 @media (hover: hover) { .ds-tema-opt:hover { background: var(--bg-soft); } }
 .ds-tema-opt[aria-checked="true"] { background: var(--bg-soft); font-weight: 600; }
 .ds-tema-opt:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+/* Vista previa al pasar el mouse: el botón muestra el tema que va a dar (fondo,
+   el nombre en su acento), sin tocar el resto de la pantalla. Al hacer clic se aplica a
+   toda la app. Los colores salen de los mismos bloques de tema, a los que se suma
+   [data-tema-pv]. (v1.2.8.122) */
+.ds-tema-opt { position: relative; }
+.ds-tema-pv { position: absolute; inset: 0; display: flex; align-items: center; gap: 10px; padding: 0 12px; border-radius: inherit; background: var(--bg); color: var(--cyan); font: inherit; font-weight: 600; opacity: 0; pointer-events: none; transition: opacity .12s ease; }
+@media (hover: hover) { .ds-tema-opt:hover .ds-tema-pv { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ds-tema-pv { transition: none; } }
 .ds-tema-use { display: none; margin-left: auto; font: 500 12px var(--sans); color: var(--muted); }
 .ds-tema-opt[aria-checked="true"] .ds-tema-use { display: inline; }
 .ds-tema-use > span:first-child { display: none; }

@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.121
+# YiQi Design System — Guía maestra v1.2.8.122
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3834,10 +3834,13 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 | Tema | Claro | Oscuro |
 |---|---|---|
 | YiQi | El DS tal cual, sin `data-tema` | El DS tal cual |
-| Kraft | Papel `#ece5d9`, acento en la tinta | Marrón oscuro, acento en la tinta |
-| Kraft Cian | Papel de Kraft, acento cian de YiQi (hereda, no declara acento) | Marrón menos saturado `#1c1a16`, acento cian de YiQi |
+| Kraft | Papel `#e7dfd1`, tarjetas `#f3eee4`, acento cian de YiQi (hereda, no declara acento) | Marrón poco saturado `#1c1a16`, acento cian de YiQi |
+| Concreto | Gris hormigón `#d3d1cc`, acento cian de YiQi | Gris casi neutro `#262624`, acento cian de YiQi |
 | Plasma | Violeta claro, acento ciruela | Violeta oscuro, acento rosado |
-| Neutro | Gris, acento en la tinta | Gris oscuro, acento en la tinta |
+| Acero | Gris `#e2e2e2`, acento cian de YiQi | Gris medio `#1f1f1f`, acento cian de YiQi |
+| Neutro | Gris `#ededed`, acento cian de YiQi | Negro puro `#000000`, texto `#ececec`, acento cian de YiQi |
+| Silicio | Gris azulado `#e0e6ee`, acento cian de YiQi | Azul de oblea `#151d28`, acento cian de YiQi |
+| Grafito | Gris frío `#d6dbe2`, acento cian de YiQi | Gris lápiz `#26282b`, acento cian de YiQi |
 | Volt | Neutro, acento violeta eléctrico `#5b3cff` | Negro, acento lima `#caf04c` |
 
 **Reglas**
@@ -3846,13 +3849,13 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 - La Q del logo sigue cian en todos los temas.
 - Los valores viven en `styles.css` como bloques fijos `html[data-tema="…"]`. No se edita un valor suelto.
 
-**Panel.** Apariencia lleva arriba el modo con íconos (`.range-filter.ds-modo`) y debajo la lista de temas (`.ds-tema-list`): cada tema es solo su nombre (`.ds-tema-opt[data-tema-opcion]`) y la app es la vista previa. El elegido lleva fondo `--bg-soft` y la marca «En uso». En los temas oscuros, `--bg-soft` va un escalón más claro que `--tile-bg` (contraste ≥ 1,12 entre los dos); si queda igual, la opción elegida no se distingue del panel (v1.2.8.116). Al tocar se aplica y se guarda. En todas las apps es igual: el ítem «Apariencia» del menú de la cuenta abre un panel lateral derecho (`.modal-backdrop--side`), así la pantalla de atrás sirve de vista previa. En me2 la fila «Tema» sale del menú de la cuenta.
+**Panel.** Apariencia lleva arriba el modo con íconos (`.range-filter.ds-modo`) y debajo la lista de temas (`.ds-tema-list`): cada tema es solo su nombre (`.ds-tema-opt[data-tema-opcion]`) y la app es la vista previa. El elegido lleva fondo `--bg-soft` y la marca «En uso». En los temas oscuros, `--bg-soft` va un escalón más claro que `--tile-bg` (contraste ≥ 1,12 entre los dos); si queda igual, la opción elegida no se distingue del panel (v1.2.8.116). Al tocar se aplica y se guarda. En todas las apps es igual: el ítem «Apariencia» del menú de la cuenta abre un panel lateral derecho (`.modal-backdrop--side`), así la pantalla de atrás sirve de vista previa. En me2 la fila «Tema» sale del menú de la cuenta. Al pasar el mouse, solo el botón del tema muestra su fondo y el nombre en su acento (`.ds-tema-pv[data-tema-pv]`, que toma los colores de los mismos bloques de tema); al hacer clic se aplica a toda la app.
 
 **Componente.** En una app con `styles.css` y `yiqi-runtime.js` del CDN: `<yiqi-apariencia></yiqi-apariencia>` más `<script src="https://diguardia.github.io/yiqi-imagen/components/apariencia.js" defer></script>`. Los temas y sus nombres salen de `YiQi.temas` y `YiQi.temaNombres`: un tema, un nombre o un color nuevos se cambian en yiqi-imagen y llegan solos. Sin el componente: `YiQi.setTema('kraft')`.
 
 **Abrir el panel.** Un botón con `data-apariencia-abrir` abre el panel lateral armado por `apariencia.js` (título, ×, `<yiqi-apariencia>` y Listo; cierra con Listo, ×, Esc o clic afuera). Así lo usan el catálogo y el showcase, con un `.btn-icon` con ícono de paleta en la barra de arriba (v1.2.8.118).
 
-**Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi y Kraft Cian), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
+**Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.121 · Última actualización: 30/11/2026*
+*YiQi ERP · Design System v1.2.8.122 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
