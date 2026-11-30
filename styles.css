@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.115";
+  --ds-version: "1.2.8.116";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6436,7 +6436,7 @@ html[data-tema="kraft"]:not([data-theme="light"]) {
   --bg-elev-2: #2c2821;
   --card-bg: #2c2821;
   --tile-bg: #332f28;
-  --bg-soft: #342e26;
+  --bg-soft: #3c3730; /* v1.2.8.116: era #342e26, igual al fondo del panel; la opción elegida no se veía */
   --line: rgba(240,230,212,0.1);
   --line-strong: rgba(240,230,212,0.16);
   --text: #f0e6d4;
@@ -6498,7 +6498,7 @@ html[data-tema="plasma"]:not([data-theme="light"]) {
   --bg-elev-2: #2a202d;
   --card-bg: #2a202d;
   --tile-bg: #302734;
-  --bg-soft: #312835;
+  --bg-soft: #39303d; /* v1.2.8.116: era #312835, igual al fondo del panel; la opción elegida no se veía */
   --line: rgba(242,234,241,0.1);
   --line-strong: rgba(242,234,241,0.16);
   --text: #f2eaf1;
@@ -6560,7 +6560,7 @@ html[data-tema="neutro"]:not([data-theme="light"]) {
   --bg-elev-2: #202020;
   --card-bg: #202020;
   --tile-bg: #272727;
-  --bg-soft: #282828;
+  --bg-soft: #303030; /* v1.2.8.116: era #282828, igual al fondo del panel; la opción elegida no se veía */
   --line: rgba(237,237,237,0.1);
   --line-strong: rgba(237,237,237,0.16);
   --text: #ededed;
@@ -6622,7 +6622,7 @@ html[data-tema="volt"]:not([data-theme="light"]) {
   --bg-elev-2: #18181a;
   --card-bg: #18181a;
   --tile-bg: #1f1f21;
-  --bg-soft: #202022;
+  --bg-soft: #29292b; /* v1.2.8.116: era #202022, igual al fondo del panel; la opción elegida no se veía */
   --line: rgba(244,244,245,0.1);
   --line-strong: rgba(244,244,245,0.16);
   --text: #f4f4f5;

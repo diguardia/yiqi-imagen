@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.115
+# YiQi Design System — Guía maestra v1.2.8.116
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3845,9 +3845,9 @@ En Preferencias › Apariencia el usuario elige un tema, y el modo (claro, oscur
 - La Q del logo sigue cian en todos los temas.
 - Los valores viven en `styles.css` como bloques fijos `html[data-tema="…"]`. No se edita un valor suelto.
 
-**Panel.** Apariencia lleva arriba el modo con íconos (`.range-filter.ds-modo`) y debajo la lista de temas (`.ds-tema-list`): cada tema es solo su nombre (`.ds-tema-opt[data-tema-opcion]`) y la app es la vista previa. El elegido lleva fondo `--bg-soft` y la marca «En uso». Al tocar se aplica y se guarda. En Analytics Pro va en un panel lateral (`.modal-backdrop--side`); en me2, como pestaña «Apariencia» de Preferencias, y la fila «Tema» sale del menú de la cuenta.
+**Panel.** Apariencia lleva arriba el modo con íconos (`.range-filter.ds-modo`) y debajo la lista de temas (`.ds-tema-list`): cada tema es solo su nombre (`.ds-tema-opt[data-tema-opcion]`) y la app es la vista previa. El elegido lleva fondo `--bg-soft` y la marca «En uso». En los temas oscuros, `--bg-soft` va un escalón más claro que `--tile-bg` (contraste ≥ 1,12 entre los dos); si queda igual, la opción elegida no se distingue del panel (v1.2.8.116). Al tocar se aplica y se guarda. En Analytics Pro va en un panel lateral (`.modal-backdrop--side`); en me2, como pestaña «Apariencia» de Preferencias, y la fila «Tema» sale del menú de la cuenta.
 
 **Componente.** En una app con `styles.css` y `yiqi-runtime.js` del CDN: `<yiqi-apariencia></yiqi-apariencia>` más `<script src="https://diguardia.github.io/yiqi-imagen/components/apariencia.js" defer></script>`. Los temas y sus nombres salen de `YiQi.temas` y `YiQi.temaNombres`: un tema, un nombre o un color nuevos se cambian en yiqi-imagen y llegan solos. Sin el componente: `YiQi.setTema('kraft')`.
 
-*YiQi ERP · Design System v1.2.8.115 · Última actualización: 30/11/2026*
+*YiQi ERP · Design System v1.2.8.116 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
