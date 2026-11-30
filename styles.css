@@ -149,6 +149,7 @@
   --red-a30: rgba(255, 99, 125, 0.30);
   --cyan-chart-bar: rgba(0, 204, 255, 0.55);
   --cyan-chart-line: rgba(0, 204, 255, 0.16);
+  --chart-accent: var(--cyan); /* color principal de los gráficos (v1.2.8.121); de noche con el cian de la marca se apaga, ver TEMAS */
   /* Efectos — sombras navy/cyan suaves (no negro de desplazamiento) */
   --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--cyan-night);   /* WCAG 1.4.11: 3:1 minimo */
   --glow:      var(--focus-ring);   /* alias historico: no usar en codigo nuevo */
@@ -172,7 +173,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.120";
+  --ds-version: "1.2.8.121";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6675,6 +6676,15 @@ html[data-tema="volt"]:not([data-theme="light"]) {
   --cyan-a38: rgba(202,240,76,0.38);
   --cyan-chart-bar: rgba(202,240,76,0.55);
   --cyan-chart-line: rgba(202,240,76,0.16);
+}
+/* Gráficos de noche con el cian de la marca (YiQi y Kraft Cian): #00ccff
+   en barras, líneas y tortas encandila sobre fondo oscuro. Los gráficos usan
+   un cian más apagado; botones, links y la Q siguen con --cyan. (v1.2.8.121) */
+html:not([data-tema]):not([data-theme="light"]),
+html[data-tema="kraft-cian"]:not([data-theme="light"]) {
+  --chart-accent: #41adc8;
+  --cyan-chart-bar: rgba(65,173,200,0.55);
+  --cyan-chart-line: rgba(65,173,200,0.16);
 }
 /* La Q del logo no sigue al tema: es la marca. Cubre el logo animado
    (.yqs) y cualquier SVG inline del logo: el trazo de la Q empieza

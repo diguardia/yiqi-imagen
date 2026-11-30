@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.120
+# YiQi Design System — Guía maestra v1.2.8.121
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3852,5 +3852,7 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Abrir el panel.** Un botón con `data-apariencia-abrir` abre el panel lateral armado por `apariencia.js` (título, ×, `<yiqi-apariencia>` y Listo; cierra con Listo, ×, Esc o clic afuera). Así lo usan el catálogo y el showcase, con un `.btn-icon` con ícono de paleta en la barra de arriba (v1.2.8.118).
 
-*YiQi ERP · Design System v1.2.8.120 · Última actualización: 30/11/2026*
+**Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi y Kraft Cian), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
+
+*YiQi ERP · Design System v1.2.8.121 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
