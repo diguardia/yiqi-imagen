@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.110";
+  --ds-version: "1.2.8.111";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6646,19 +6646,19 @@ html[data-tema="volt"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(202,240,76,0.55);
   --cyan-chart-line: rgba(202,240,76,0.16);
 }
-/* Alto contraste · claro · texto 21.0 · acento 7.7 */
+/* Alto contraste · claro · texto 17.8 sobre el fondo, 21 sobre las tarjetas · acento 7.7 sobre las tarjetas (v1.2.8.111: con todo en blanco las tarjetas no se despegaban del fondo) */
 html[data-tema="alto-contraste"][data-theme="light"] {
-  --bg: #ffffff;
-  --bg-elev: #ffffff;
+  --bg: #e6e6e6;
+  --bg-elev: #f2f2f2;
   --bg-elev-2: #ffffff;
   --card-bg: #ffffff;
   --tile-bg: #ffffff;
-  --bg-soft: #ebebeb;
+  --bg-soft: #d6d6d6;
   --line: rgba(0,0,0,0.3);
   --line-strong: rgba(0,0,0,0.5);
   --text: #000000;
-  --muted: #1f1f1f;
-  --muted-2: #333333;
+  --muted: #1a1a1a;
+  --muted-2: #2e2e2e;
   --cyan: #005a73;
   --accent-rgb: 0,90,115;
   --cyan-soft: rgba(0,90,115,0.12);
@@ -6680,15 +6680,15 @@ html[data-tema="alto-contraste"][data-theme="light"] {
 /* Alto contraste · oscuro · texto 21.0 · acento 11.1 */
 html[data-tema="alto-contraste"]:not([data-theme="light"]) {
   --bg: #000000;
-  --bg-elev: #080808;
-  --bg-elev-2: #0f0f0f;
-  --card-bg: #0f0f0f;
-  --tile-bg: #171717;
-  --bg-soft: #1a1a1a;
+  --bg-elev: #0d0d0d;
+  --bg-elev-2: #1a1a1a;
+  --card-bg: #1a1a1a;
+  --tile-bg: #222222;
+  --bg-soft: #2b2b2b;
   --line: rgba(255,255,255,0.3);
   --line-strong: rgba(255,255,255,0.5);
   --text: #ffffff;
-  --muted: #e0e0e0;
+  --muted: #e6e6e6;
   --muted-2: #cccccc;
   --cyan: #00ccff;
   --accent-rgb: 0,204,255;
