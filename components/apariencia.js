@@ -1,5 +1,5 @@
 /* ============================================================
-   YiQi Apariencia — Web Component (DS §96 · beta, v1.2.8.115)
+   YiQi Apariencia — Web Component (DS §96 · beta, v1.2.8.118)
    Uso:  <yiqi-apariencia></yiqi-apariencia>
          <script src="https://diguardia.github.io/yiqi-imagen/components/apariencia.js" defer></script>
    Necesita yiqi-runtime.js (YiQi.setTheme, YiQi.setTema) y styles.css.
@@ -8,6 +8,9 @@
    nombres salen del runtime: un tema nuevo o un nombre nuevo se cambian en
    yiqi-imagen y llegan solos a cada app.
    Atributos: sin-atajo (oculta la línea del atajo ⌘⇧L).
+   Panel: cualquier botón con [data-apariencia-abrir] abre un panel lateral
+   derecho con el componente adentro (v1.2.8.118). Se cierra con Listo, ×,
+   Esc o clic afuera. Lo usan el catálogo y el showcase.
    ============================================================ */
 (function () {
   if (customElements.get('yiqi-apariencia')) return;
@@ -88,4 +91,37 @@
     }
   }
   customElements.define('yiqi-apariencia', YiqiApariencia);
+
+  /* Panel lateral para [data-apariencia-abrir]. Se arma una sola vez. */
+  var panel = null, volver = null;
+  function cerrar() { if (!panel || panel.hidden) return; panel.hidden = true; if (volver) volver.focus(); }
+  function abrir(b) {
+    volver = b;
+    if (!panel) {
+      panel = el('div', { class: 'modal-backdrop modal-backdrop--side', hidden: '' });
+      var p = el('div', { class: 'modal-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Apariencia' });
+      var head = el('div', { style: 'display:flex;align-items:center;gap:12px' });
+      var h = el('h3', { class: 'panel-title', style: 'margin:0' }, 'Apariencia ');
+      h.appendChild(el('span', { class: 'badge badge-cyan' }, 'beta'));
+      var x = el('button', { class: 'btn btn-ghost btn-sm ds-panel-close', type: 'button', 'aria-label': 'Cerrar', style: 'margin-left:auto' }, '\u00d7');
+      x.addEventListener('click', cerrar);
+      head.append(h, x);
+      var foot = el('div', { class: 'ds-prefs-foot' });
+      var listo = el('button', { class: 'btn btn-primary', type: 'button' }, 'Listo');
+      listo.addEventListener('click', cerrar);
+      foot.append(el('span', {}), listo);
+      p.append(head, el('yiqi-apariencia', {}), foot);
+      panel.appendChild(p);
+      panel.addEventListener('click', function (e) { if (e.target === panel) cerrar(); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') cerrar(); });
+      document.body.appendChild(panel);
+    }
+    panel.hidden = false;
+    var sel = panel.querySelector('[data-tema-opcion][aria-checked="true"]') || panel.querySelector('[data-tema-opcion]');
+    if (sel) sel.focus();
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-apariencia-abrir]');
+    if (b) { e.preventDefault(); abrir(b); }
+  });
 }());

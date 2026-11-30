@@ -560,11 +560,11 @@ img, svg { max-width: 100%; height: auto; }
 
 /* ── Theme toggle dentro de la hamburguesa (mobile) ── */
 .ds-nav .ds-nav-appearance { display: none; }
-/* El control es el .theme-cycle canónico; acá solo se agranda a blanco táctil. */
-.ds-nav-appearance .theme-cycle { width: 44px; height: 38px; background: var(--bg-elev-2); }
+/* El botón de Apariencia (abre el panel); acá solo se agranda a blanco táctil. */
+.ds-nav-appearance [data-apariencia-abrir] { width: 44px; height: 38px; background: var(--bg-elev-2); }
 @media (max-width: 980px) {
   .ds-nav .ds-nav-appearance { display: flex; }
-  .topbar-right .theme-cycle { display: none; }
+  .topbar-right [data-apariencia-abrir] { display: none; }
 }
 
 /* ── X de cierre dentro de la hamburguesa (mobile) ── */
