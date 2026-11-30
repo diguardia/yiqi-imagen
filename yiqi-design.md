@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.106
+# YiQi Design System — Guía maestra v1.2.8.107
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3826,5 +3826,35 @@ con el resumen en `.ds-chat-tool-res`; `confirm_required` → `.ds-chat-confirm[
 `text_delta` → texto en el `.ds-chat-msg.is-assistant.is-streaming`; `done` → se sacan
 `.is-streaming` y `aria-busy`.
 
-*YiQi ERP · Design System v1.2.8.106 · Última actualización: 30/11/2026*
+
+## 72. Temas de día y de noche *(beta en v1.2.8.107)*
+
+En Preferencias › Apariencia el usuario elige un tema para el modo claro y otro para el oscuro. El modo se sigue eligiendo en el menú de la cuenta. Beta: en prueba en Analytics Pro, no se anuncia a las apps.
+
+| Tema | Día | Noche | Acento |
+|---|---|---|---|
+| YiQi | ✓ | ✓ | Cian (el DS tal cual, sin `data-tema`) |
+| Kraft | ✓ | ✓ | Sin color: la misma tinta |
+| Ciruela | ✓ | ✓ | Ciruela |
+| Neutro | ✓ | ✓ | Sin color |
+| Lima | — | ✓ | Lima amarilla |
+| Alto contraste | ✓ | ✓ | Cian profundo; texto secundario y líneas más fuertes |
+
+**Reglas**
+- El acento nunca es rojo, ámbar ni verde: son los estados, y los estados no cambian con el tema.
+- La Q del logo sigue cian (`.yqs`) en todos los temas.
+- Los valores viven en `styles.css` como bloques fijos `html[data-tema="…"]`, generados desde el banco de pruebas. No se edita un valor suelto.
+
+```html
+<div class="ds-tema-grid" role="radiogroup" aria-label="Tema de día">
+  <button class="ds-tema-opt" type="button" role="radio" aria-checked="false" data-tema-dia="kraft">
+    <span class="ds-tema-pv" data-pv="kraft-dia"><b>Aa</b><span></span></span>
+    <span class="ds-tema-name">Kraft</span>
+  </button>
+</div>
+```
+
+Con `yiqi-runtime.js` cargado no hace falta JavaScript propio: guarda la elección en `localStorage` (`yiqi-tema`) y pone `data-tema` en `<html>`. Sin el runtime: `YiQi.setTema({dia: 'kraft', noche: 'lima'})`.
+
+*YiQi ERP · Design System v1.2.8.107 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

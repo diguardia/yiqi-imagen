@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.106
+ * YiQi Runtime — v1.2.8.107
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -10,6 +10,8 @@
  *   YiQi.getTheme()           — preferencia guardada
  *   YiQi.resolveTheme(v)      — resuelve 'system' al tema real del OS
  *   YiQi.cycleTheme()         — avanza Oscuro → Sistema → Claro → Oscuro
+ *   YiQi.setTema({dia,noche}) — beta: tema de día y de noche (data-tema)
+ *   YiQi.getTemas()           — beta: {dia, noche} guardados
  *   YiQi.upgradeThemeToggles()— shim: cambia el toggle de 3 pasos por el de 1
  *   YiQi.toggleTheme()        — alterna claro/oscuro (atajo ⌘⇧L / Ctrl+Shift+L)
  *   YiQi.shortcuts.enabled(id)— ¿el atajo está prendido? ('theme', 'menu'…)
@@ -93,7 +95,57 @@
   /** Aplica data-theme al <html>. */
   function applyTheme(v) {
     document.documentElement.dataset.theme = resolveTheme(v);
+    applyTema();
   }
+
+  /* ── Temas · beta (v1.2.8.107) ─────────────────────────────────────
+     El usuario elige un tema de día y uno de noche (Preferencias ›
+     Apariencia). Se guardan en 'yiqi-tema' como {dia, noche}; al aplicar
+     el modo, se pone data-tema en <html> con el que corresponde. YiQi es
+     el DS tal cual: sin data-tema. Lima existe solo de noche. */
+  var TEMA_KEY = 'yiqi-tema';
+  var TEMAS = {
+    dia:   ['yiqi', 'kraft', 'ciruela', 'neutro', 'alto-contraste'],
+    noche: ['yiqi', 'kraft', 'ciruela', 'neutro', 'lima', 'alto-contraste']
+  };
+  function getTemas() {
+    var t = {};
+    try { t = JSON.parse(localStorage.getItem(TEMA_KEY)) || {}; } catch (e) {}
+    return {
+      dia:   TEMAS.dia.indexOf(t.dia) >= 0 ? t.dia : 'yiqi',
+      noche: TEMAS.noche.indexOf(t.noche) >= 0 ? t.noche : 'yiqi'
+    };
+  }
+  function applyTema() {
+    var html = document.documentElement, t = getTemas();
+    var tema = html.dataset.theme === 'light' ? t.dia : t.noche;
+    if (tema === 'yiqi') html.removeAttribute('data-tema'); else html.dataset.tema = tema;
+  }
+  function syncTemaPicker(root) {
+    var t = getTemas();
+    (root || document).querySelectorAll('[data-tema-dia], [data-tema-noche]').forEach(function (b) {
+      var esDia = b.hasAttribute('data-tema-dia');
+      b.setAttribute('aria-checked', String((esDia ? b.dataset.temaDia : b.dataset.temaNoche) === (esDia ? t.dia : t.noche)));
+    });
+  }
+  /** Fija el tema de día y/o el de noche. setTema({dia:'kraft'}) */
+  function setTema(v) {
+    var t = getTemas();
+    if (v && TEMAS.dia.indexOf(v.dia) >= 0) t.dia = v.dia;
+    if (v && TEMAS.noche.indexOf(v.noche) >= 0) t.noche = v.noche;
+    try { localStorage.setItem(TEMA_KEY, JSON.stringify(t)); } catch (e) {}
+    applyTema();
+    syncTemaPicker();
+    try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: t })); } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var b = ev.target.closest && ev.target.closest('[data-tema-dia], [data-tema-noche]');
+    if (!b) return;
+    if (b.hasAttribute('data-tema-dia')) setTema({ dia: b.dataset.temaDia });
+    else setTema({ noche: b.dataset.temaNoche });
+  });
+  document.addEventListener('DOMContentLoaded', function () { syncTemaPicker(); });
+
 
   /** Marca el botón activo en el toggle (.theme-opt[data-val]) y sincroniza
       el toggle de un solo botón (.theme-cycle[data-pref]). */
@@ -1102,6 +1154,11 @@
     resolveTheme: resolveTheme,
     applyTheme:   applyTheme,
 
+    /* Temas · beta */
+    setTema:      setTema,
+    getTemas:     getTemas,
+    temas:        TEMAS,
+
     cycleTheme:   cycleTheme,
     toggleTheme:  toggleTheme,
     upgradeThemeToggles: upgradeThemeToggles,
@@ -1131,7 +1188,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.106',
+    version: '1.2.8.107',
   };
 
 }(window));
