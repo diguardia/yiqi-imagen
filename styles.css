@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.105";
+  --ds-version: "1.2.8.106";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -505,12 +505,8 @@ h1, h2, h3, h4, p { margin: 0; }
   flex-direction: column;
   padding: 28px 20px;
   border-right: 1px solid var(--line);   /* marco de la app (v1.2.8.67, ver .topbar) */
-  background: linear-gradient(180deg, rgba(24, 24, 28, 0.96), rgba(17, 17, 20, 0.92));
+  background: var(--bg-elev);   /* v1.2.8.106: era un degradé fijo, uno por tema, que no seguía los tokens */
   backdrop-filter: blur(18px);
-}
-
-html[data-theme="light"] .sidebar {
-  background: linear-gradient(180deg, rgba(238, 236, 231, 0.98), rgba(230, 228, 223, 0.96));
 }
 
 .brand-block {

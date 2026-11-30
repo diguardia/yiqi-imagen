@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.105
+# YiQi Design System — Guía maestra v1.2.8.106
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -654,9 +654,12 @@ html[data-theme="light"] .topbar {
   height: calc(100vh - var(--topbar-h));
   overflow-y: auto;
   border-right: 1px solid var(--line);  /* excepción: separador estructural */
+  background: var(--bg-elev);           /* plano, como la topbar (v1.2.8.106) */
   padding: 24px 16px;
 }
 ```
+
+El fondo del sidebar es `--bg-elev`, plano, igual que la topbar. Hasta la v1.2.8.105 era un degradé fijo, uno por tema, que no seguía los tokens: ni un cambio de `--bg-elev` ni una paleta lo alcanzaban.
 
 ### HTML mínimo
 
@@ -3823,5 +3826,5 @@ con el resumen en `.ds-chat-tool-res`; `confirm_required` → `.ds-chat-confirm[
 `text_delta` → texto en el `.ds-chat-msg.is-assistant.is-streaming`; `done` → se sacan
 `.is-streaming` y `aria-busy`.
 
-*YiQi ERP · Design System v1.2.8.105 · Última actualización: 24/11/2026*
+*YiQi ERP · Design System v1.2.8.106 · Última actualización: 30/11/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
