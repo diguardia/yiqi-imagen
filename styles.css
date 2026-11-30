@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.108";
+  --ds-version: "1.2.8.109";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6398,19 +6398,19 @@ html:not([data-theme="light"]) .ds-chat-card { background: var(--tile-bg); }
    BETA: valores en prueba en Analytics Pro. No anunciar a las apps.
    Generado desde el banco de pruebas de paletas; no editar a mano un
    valor suelto sin regenerar el bloque. */
-/* Kraft · claro · texto 11.7 · acento 11.7 */
+/* Kraft · claro · texto 12.6 · acento 12.6 (v1.2.8.109: menos cálido) */
 html[data-tema="kraft"][data-theme="light"] {
-  --bg: #e9dcc6;
-  --bg-elev: #f1e8da;
-  --bg-elev-2: #f6f1e8;
-  --card-bg: #f6f1e8;
-  --tile-bg: #f8f4ee;
-  --bg-soft: #dacdb8;
+  --bg: #ece5d9;
+  --bg-elev: #f3eee6;
+  --bg-elev-2: #f7f5f0;
+  --card-bg: #f7f5f0;
+  --tile-bg: #f9f7f4;
+  --bg-soft: #dcd5c9;
   --line: rgba(42,33,22,0.1);
   --line-strong: rgba(42,33,22,0.16);
   --text: #2a2116;
-  --muted: #675d4e;
-  --muted-2: #7a7060;
+  --muted: #686054;
+  --muted-2: #7b7368;
   --cyan: #2a2116;
   --accent-rgb: 42,33,22;
   --cyan-soft: rgba(42,33,22,0.12);
@@ -6768,7 +6768,7 @@ html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
    una muestra tiene que verse igual con cualquier tema activo). */
 .ds-tema-pv[data-pv="yiqi-dia"] { --pv-bg: #e9e7e1; --pv-elev: #f1efec; --pv-card: #f6f5f3; --pv-text: #17191c; --pv-muted: #5a5b5b; --pv-acc: #009fc7; --pv-soft: #c8dddd; --pv-ink: #17191c; --pv-line: #c9c8c3; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
 .ds-tema-pv[data-pv="yiqi-noche"] { --pv-bg: #0a0a0b; --pv-elev: #111112; --pv-card: #19191a; --pv-text: #f3f5f7; --pv-muted: #a8aaab; --pv-acc: #00ccff; --pv-soft: #082d37; --pv-ink: #0a0a0b; --pv-line: #2d2d2e; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
-.ds-tema-pv[data-pv="kraft-dia"] { --pv-bg: #e9dcc6; --pv-elev: #f1e8da; --pv-card: #f6f1e8; --pv-text: #2a2116; --pv-muted: #675d4e; --pv-acc: #2a2116; --pv-soft: #cec2ad; --pv-ink: #ffffff; --pv-line: #ccc0ac; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
+.ds-tema-pv[data-pv="kraft-dia"] { --pv-bg: #ece5d9; --pv-elev: #f3eee6; --pv-card: #f7f5f0; --pv-text: #2a2116; --pv-muted: #686054; --pv-acc: #2a2116; --pv-soft: #d1cabe; --pv-ink: #ffffff; --pv-line: #cfc8bc; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
 .ds-tema-pv[data-pv="kraft-noche"] { --pv-bg: #1f1a13; --pv-elev: #26211a; --pv-card: #2c2821; --pv-text: #f0e6d4; --pv-muted: #ada596; --pv-acc: #f0e6d4; --pv-soft: #453f36; --pv-ink: #1f1a13; --pv-line: #3e3930; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }
 .ds-tema-pv[data-pv="plasma-dia"] { --pv-bg: #efe8ee; --pv-elev: #f5f0f4; --pv-card: #f9f6f8; --pv-text: #2a1a2a; --pv-muted: #695c69; --pv-acc: #7a3b69; --pv-soft: #dfd0db; --pv-ink: #ffffff; --pv-line: #d1c9d1; --pv-q: #009fc7; --pv-ok: #0a7a55; --pv-ok-bg: rgba(12,155,109,.14); --pv-bad: #b8364b; --pv-bad-bg: rgba(212,72,94,.14); }
 .ds-tema-pv[data-pv="plasma-noche"] { --pv-bg: #1c1220; --pv-elev: #231927; --pv-card: #2a202d; --pv-text: #f2eaf1; --pv-muted: #aea5ae; --pv-acc: #d08bc0; --pv-soft: #3c283d; --pv-ink: #1c1220; --pv-line: #3c323f; --pv-q: #00ccff; --pv-ok: #2bd597; --pv-ok-bg: rgba(43,213,151,.16); --pv-bad: #ff7a8e; --pv-bad-bg: rgba(255,122,142,.16); }

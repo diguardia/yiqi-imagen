@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.108
+ * YiQi Runtime — v1.2.8.109
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -1195,7 +1195,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.108',
+    version: '1.2.8.109',
   };
 
 }(window));
