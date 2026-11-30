@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.119";
+  --ds-version: "1.2.8.120";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6460,8 +6460,8 @@ html[data-tema="kraft"]:not([data-theme="light"]) {
   --cyan-chart-bar: rgba(240,230,212,0.55);
   --cyan-chart-line: rgba(240,230,212,0.16);
 }
-/* Kraft Azul · claro · texto 12.6 (v1.2.8.117: el papel y la tinta de Kraft; v1.2.8.119: acento cian de YiQi en lugar del azul acero) */
-html[data-tema="kraft-azul"][data-theme="light"] {
+/* Kraft Cian · claro · texto 12.6 (v1.2.8.117: el papel y la tinta de Kraft; v1.2.8.119: acento cian de YiQi; v1.2.8.120: pasa de Kraft Azul a Kraft Cian) */
+html[data-tema="kraft-cian"][data-theme="light"] {
   /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.119). */
   --bg: #ece5d9;
   --bg-elev: #f3eee6;
@@ -6475,8 +6475,8 @@ html[data-tema="kraft-azul"][data-theme="light"] {
   --muted: #686054;
   --muted-2: #7b7368;
 }
-/* Kraft Azul · oscuro · texto 13.7 (papel menos saturado que Kraft: con el acento frío, el marrón se veía rojizo) */
-html[data-tema="kraft-azul"]:not([data-theme="light"]) {
+/* Kraft Cian · oscuro · texto 13.7 (papel menos saturado que Kraft: con el acento frío, el marrón se veía rojizo) */
+html[data-tema="kraft-cian"]:not([data-theme="light"]) {
   /* Sin tokens de acento: hereda el cian de YiQi (v1.2.8.119). */
   --bg: #1c1a16;
   --bg-elev: #23211d;
