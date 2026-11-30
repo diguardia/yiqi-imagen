@@ -172,7 +172,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.116";
+  --ds-version: "1.2.8.117";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -6459,6 +6459,68 @@ html[data-tema="kraft"]:not([data-theme="light"]) {
   --cyan-a38: rgba(240,230,212,0.38);
   --cyan-chart-bar: rgba(240,230,212,0.55);
   --cyan-chart-line: rgba(240,230,212,0.16);
+}
+/* Kraft Azul · claro · texto 12.6 · acento 5.8 (v1.2.8.117: el papel y la tinta de Kraft, con acento azul acero) */
+html[data-tema="kraft-azul"][data-theme="light"] {
+  --bg: #ece5d9;
+  --bg-elev: #f3eee6;
+  --bg-elev-2: #f7f5f0;
+  --card-bg: #f7f5f0;
+  --tile-bg: #f9f7f4;
+  --bg-soft: #dcd5c9;
+  --line: rgba(42,33,22,0.1);
+  --line-strong: rgba(42,33,22,0.16);
+  --text: #2a2116;
+  --muted: #686054;
+  --muted-2: #7b7368;
+  --cyan: #2e598a;
+  --accent-rgb: 46,89,138;
+  --cyan-soft: rgba(46,89,138,0.12);
+  --cyan-soft-2: rgba(46,89,138,0.18);
+  --cyan-label: rgba(46,89,138,0.6);
+  --cyan-night: #2e598a;
+  --text-cyan-muted: rgba(46,89,138,0.75);
+  --gridline: rgba(46,89,138,0.16);
+  --cyan-a12: rgba(46,89,138,0.12);
+  --cyan-a18: rgba(46,89,138,0.18);
+  --cyan-a22: rgba(46,89,138,0.22);
+  --cyan-a24: rgba(46,89,138,0.24);
+  --cyan-a25: rgba(46,89,138,0.25);
+  --cyan-a28: rgba(46,89,138,0.28);
+  --cyan-a38: rgba(46,89,138,0.38);
+  --cyan-chart-bar: rgba(46,89,138,0.55);
+  --cyan-chart-line: rgba(46,89,138,0.16);
+}
+/* Kraft Azul · oscuro · texto 13.7 · acento 8.0 (papel menos saturado que Kraft: con el azul, el marrón se veía rojizo) */
+html[data-tema="kraft-azul"]:not([data-theme="light"]) {
+  --bg: #1c1a16;
+  --bg-elev: #23211d;
+  --bg-elev-2: #2a2723;
+  --card-bg: #2a2723;
+  --tile-bg: #312e2a;
+  --bg-soft: #393733;
+  --line: rgba(234,228,218,0.1);
+  --line-strong: rgba(234,228,218,0.16);
+  --text: #eae4da;
+  --muted: #a8a49b;
+  --muted-2: #948f87;
+  --cyan: #8db4dc;
+  --accent-rgb: 141,180,220;
+  --cyan-soft: rgba(141,180,220,0.12);
+  --cyan-soft-2: rgba(141,180,220,0.18);
+  --cyan-label: rgba(141,180,220,0.6);
+  --cyan-night: #8db4dc;
+  --text-cyan-muted: rgba(141,180,220,0.75);
+  --gridline: rgba(141,180,220,0.16);
+  --cyan-a12: rgba(141,180,220,0.12);
+  --cyan-a18: rgba(141,180,220,0.18);
+  --cyan-a22: rgba(141,180,220,0.22);
+  --cyan-a24: rgba(141,180,220,0.24);
+  --cyan-a25: rgba(141,180,220,0.25);
+  --cyan-a28: rgba(141,180,220,0.28);
+  --cyan-a38: rgba(141,180,220,0.38);
+  --cyan-chart-bar: rgba(141,180,220,0.55);
+  --cyan-chart-line: rgba(141,180,220,0.16);
 }
 /* Plasma · claro · texto 13.6 · acento 6.6 */
 html[data-tema="plasma"][data-theme="light"] {

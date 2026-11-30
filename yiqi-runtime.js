@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.116
+ * YiQi Runtime — v1.2.8.117
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -105,8 +105,8 @@
      guarda en 'yiqi-tema' y se pone en <html> como data-tema. YiQi es el DS
      tal cual: sin data-tema. */
   var TEMA_KEY = 'yiqi-tema';
-  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'plasma': 'Plasma', 'neutro': 'Neutro', 'volt': 'Volt' };
-  var TEMAS = ['yiqi', 'kraft', 'plasma', 'neutro', 'volt'];
+  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'kraft-azul': 'Kraft Azul', 'plasma': 'Plasma', 'neutro': 'Neutro', 'volt': 'Volt' };
+  var TEMAS = ['yiqi', 'kraft', 'kraft-azul', 'plasma', 'neutro', 'volt'];
   function getTema() {
     var v = null;
     try { v = localStorage.getItem(TEMA_KEY); } catch (e) {}
@@ -1189,7 +1189,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.116',
+    version: '1.2.8.117',
   };
 
 }(window));
