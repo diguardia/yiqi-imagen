@@ -3843,7 +3843,7 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 | Volt | Neutro, acento violeta `#5b42d7` (menos saturado desde v1.2.8.125) | Negro, acento lima `#bdd864` |
 
 **Reglas**
-- Un tema que de día no se distingue de YiQi es solo de noche: Concreto, Neutro, Grafito y Silicio. En el panel la lista va en dos grupos, Día y Noche (`.ds-tema-grupo`, `[data-tema-modo]`): tocar un tema pone ese tema y ese modo; los solo de noche van solo en Noche. Acero salió en v1.2.8.125 por lo mismo; quien lo tenía guardado pasa a Concreto.
+- Un tema que de día no se distingue de YiQi es solo de noche: Concreto, Neutro, Grafito y Silicio. En el panel la lista va en dos grupos, Día y Noche (`.ds-tema-grupo`, `[data-tema-modo]`): tocar un tema pone ese tema y ese modo; los solo de noche van solo en Noche. «Sistema» vuelve a YiQi, que sigue al teléfono. Acero salió en v1.2.8.125 por lo mismo; quien lo tenía guardado pasa a Concreto.
 - El acento nunca es rojo, ámbar ni verde: son los estados, y los estados no cambian con el tema.
 - Si un acento no se lee sobre claro, cambia de color en vez de oscurecerse (Volt: lima de noche, violeta de día).
 - La Q del logo sigue cian en todos los temas.

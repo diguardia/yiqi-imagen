@@ -6757,7 +6757,8 @@ html[data-tema][data-theme="light"] path[d^="M57.91"] { fill: #009fc7; }
 .ds-tema-use { display: none; margin-left: auto; font: 500 12px var(--sans); color: var(--muted); }
 /* v1.2.8.125: Concreto, Neutro, Grafito y Silicio solo cambian de noche; de día se ven como YiQi.
    El rótulo lo dice, así nadie elige uno de día y cree que no anduvo. */
-.ds-tema-grupo { margin: 10px 0 4px; padding: 0 12px; font: 600 10px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted-2); }
+/* Título de grupo: «Tema día» y «Tema noche», con el mismo kicker que «Modo»; no hay un «Tema» aparte. */
+.ds-tema-grupo { margin: 16px 0 8px; }
 .ds-tema-grupo:first-child { margin-top: 0; }
 .ds-tema-hint { margin-left: auto; font: 500 11px var(--sans); color: var(--muted-2); }
 .ds-tema-opt[aria-checked="true"] .ds-tema-hint { display: none; }

@@ -43,7 +43,11 @@
       MODOS.forEach(function (m) {
         var b = el('button', { class: 'range-btn', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-modo': m[0], 'aria-label': m[1], title: m[1] });
         b.innerHTML = ICON[m[0]];
-        b.addEventListener('click', function () { Y.setTheme(m[0]); });
+        b.addEventListener('click', function () {
+          /* v1.2.8.125: «Sistema» es YiQi siguiendo al teléfono; elegir un tema lo fija. */
+          if (m[0] === 'system') Y.setTema('yiqi');
+          Y.setTheme(m[0]);
+        });
         grupo.appendChild(b);
       });
       modo.appendChild(grupo);
@@ -56,13 +60,12 @@
 
       var nombres = Y.temaNombres || {};
       var bloque = el('div', {});
-      bloque.appendChild(el('p', { class: 'card-kicker', style: 'margin:0 0 8px' }, 'Tema'));
       /* v1.2.8.125: dos grupos, Día y Noche. Tocar un tema pone ese tema y ese modo,
          así desde la lista se vuelve al claro. Los solo de noche van solo en Noche. */
       var lista = el('div', { class: 'ds-tema-list', role: 'radiogroup', 'aria-label': 'Tema' });
       var soloNoche = Y.temasSoloOscuro || [];
-      [['light', 'Día'], ['dark', 'Noche']].forEach(function (g) {
-        lista.appendChild(el('p', { class: 'ds-tema-grupo' }, g[1]));
+      [['light', 'Tema día'], ['dark', 'Tema noche']].forEach(function (g) {
+        lista.appendChild(el('p', { class: 'card-kicker ds-tema-grupo' }, g[1]));
         Y.temas.forEach(function (k) {
           if (g[0] === 'light' && soloNoche.indexOf(k) >= 0) return;
           var b = el('button', { class: 'ds-tema-opt', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-tema-opcion': k, 'data-tema-modo': g[0] });
