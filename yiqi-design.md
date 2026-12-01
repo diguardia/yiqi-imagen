@@ -3840,7 +3840,7 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 | Neutro | Como YiQi (solo oscuro) | Negro puro `#000000`, texto `#ececec`, acento cian de YiQi |
 | Silicio | Como YiQi (solo oscuro) | Azul de oblea `#151d28`, acento cian de YiQi |
 | Grafito | Como YiQi (solo oscuro) | Gris lápiz `#26282b`, acento cian de YiQi |
-| Volt | Neutro, acento violeta eléctrico `#5b3cff` | Negro, acento lima `#caf04c` |
+| Volt | Neutro, acento violeta `#5b42d7` (menos saturado desde v1.2.8.125) | Negro, acento lima `#bdd864` |
 
 **Reglas**
 - Un tema que de día no se distingue de YiQi es solo de noche: Concreto, Neutro, Grafito y Silicio. En el panel la lista va en dos grupos, Día y Noche (`.ds-tema-grupo`, `[data-tema-modo]`): tocar un tema pone ese tema y ese modo; los solo de noche van solo en Noche. Acero salió en v1.2.8.125 por lo mismo; quien lo tenía guardado pasa a Concreto.

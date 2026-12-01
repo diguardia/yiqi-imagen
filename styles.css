@@ -6650,7 +6650,7 @@ html:not([data-theme="light"]) [data-tema-pv="neutro"] {
   --muted: #a3a3a3;
   --muted-2: #8c8c8c;
 }
-/* Volt · claro · texto 18.1 · acento 5.4 (v1.2.8.115: de día el lima pasa a violeta eléctrico; un amarillo no se lee sobre claro) */
+/* Volt · claro · texto 18.1 · acento 5.7 (v1.2.8.125: violeta menos saturado, era #5b3cff; v1.2.8.115: de día el lima pasa a violeta eléctrico; un amarillo no se lee sobre claro) */
 html[data-tema="volt"][data-theme="light"],
 html[data-theme="light"] [data-tema-pv="volt"] {
   --bg: #eeeef2;
@@ -6664,25 +6664,25 @@ html[data-theme="light"] [data-tema-pv="volt"] {
   --text: #09090b;
   --muted: #545456;
   --muted-2: #6c6c6e;
-  --cyan: #5b3cff;
-  --accent-rgb: 91,60,255;
-  --cyan-soft: rgba(91,60,255,0.12);
-  --cyan-soft-2: rgba(91,60,255,0.18);
-  --cyan-label: rgba(91,60,255,0.6);
-  --cyan-night: #5b3cff;
-  --text-cyan-muted: rgba(91,60,255,0.75);
-  --gridline: rgba(91,60,255,0.16);
-  --cyan-a12: rgba(91,60,255,0.12);
-  --cyan-a18: rgba(91,60,255,0.18);
-  --cyan-a22: rgba(91,60,255,0.22);
-  --cyan-a24: rgba(91,60,255,0.24);
-  --cyan-a25: rgba(91,60,255,0.25);
-  --cyan-a28: rgba(91,60,255,0.28);
-  --cyan-a38: rgba(91,60,255,0.38);
-  --cyan-chart-bar: rgba(91,60,255,0.55);
-  --cyan-chart-line: rgba(91,60,255,0.16);
+  --cyan: #5b42d7;
+  --accent-rgb: 91,66,215;
+  --cyan-soft: rgba(91,66,215,0.12);
+  --cyan-soft-2: rgba(91,66,215,0.18);
+  --cyan-label: rgba(91,66,215,0.6);
+  --cyan-night: #5b42d7;
+  --text-cyan-muted: rgba(91,66,215,0.75);
+  --gridline: rgba(91,66,215,0.16);
+  --cyan-a12: rgba(91,66,215,0.12);
+  --cyan-a18: rgba(91,66,215,0.18);
+  --cyan-a22: rgba(91,66,215,0.22);
+  --cyan-a24: rgba(91,66,215,0.24);
+  --cyan-a25: rgba(91,66,215,0.25);
+  --cyan-a28: rgba(91,66,215,0.28);
+  --cyan-a38: rgba(91,66,215,0.38);
+  --cyan-chart-bar: rgba(91,66,215,0.55);
+  --cyan-chart-line: rgba(91,66,215,0.16);
 }
-/* Volt · oscuro · texto 18.1 · acento 15.2 */
+/* Volt · oscuro · texto 18.1 · acento 12.5 (v1.2.8.125: lima menos saturado, era #caf04c) */
 html[data-tema="volt"]:not([data-theme="light"]),
 html:not([data-theme="light"]) [data-tema-pv="volt"] {
   --bg: #09090b;
@@ -6696,23 +6696,23 @@ html:not([data-theme="light"]) [data-tema-pv="volt"] {
   --text: #f4f4f5;
   --muted: #a9a9aa;
   --muted-2: #919193;
-  --cyan: #caf04c;
-  --accent-rgb: 202,240,76;
-  --cyan-soft: rgba(202,240,76,0.12);
-  --cyan-soft-2: rgba(202,240,76,0.18);
-  --cyan-label: rgba(202,240,76,0.6);
-  --cyan-night: #caf04c;
-  --text-cyan-muted: rgba(202,240,76,0.75);
-  --gridline: rgba(202,240,76,0.16);
-  --cyan-a12: rgba(202,240,76,0.12);
-  --cyan-a18: rgba(202,240,76,0.18);
-  --cyan-a22: rgba(202,240,76,0.22);
-  --cyan-a24: rgba(202,240,76,0.24);
-  --cyan-a25: rgba(202,240,76,0.25);
-  --cyan-a28: rgba(202,240,76,0.28);
-  --cyan-a38: rgba(202,240,76,0.38);
-  --cyan-chart-bar: rgba(202,240,76,0.55);
-  --cyan-chart-line: rgba(202,240,76,0.16);
+  --cyan: #bdd864;
+  --accent-rgb: 189,216,100;
+  --cyan-soft: rgba(189,216,100,0.12);
+  --cyan-soft-2: rgba(189,216,100,0.18);
+  --cyan-label: rgba(189,216,100,0.6);
+  --cyan-night: #bdd864;
+  --text-cyan-muted: rgba(189,216,100,0.75);
+  --gridline: rgba(189,216,100,0.16);
+  --cyan-a12: rgba(189,216,100,0.12);
+  --cyan-a18: rgba(189,216,100,0.18);
+  --cyan-a22: rgba(189,216,100,0.22);
+  --cyan-a24: rgba(189,216,100,0.24);
+  --cyan-a25: rgba(189,216,100,0.25);
+  --cyan-a28: rgba(189,216,100,0.28);
+  --cyan-a38: rgba(189,216,100,0.38);
+  --cyan-chart-bar: rgba(189,216,100,0.55);
+  --cyan-chart-line: rgba(189,216,100,0.16);
 }
 /* Gráficos de noche con el cian de la marca (YiQi, Kraft, Concreto, Neutro, Grafito y Silicio): #00ccff
    en barras, líneas y tortas encandila sobre fondo oscuro. Los gráficos usan
