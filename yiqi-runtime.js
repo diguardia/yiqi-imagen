@@ -125,9 +125,10 @@
     if (tema === 'yiqi') html.removeAttribute('data-tema'); else html.dataset.tema = tema;
   }
   function syncTemaPicker(root) {
-    var t = getTema();
+    var t = getTema(), modo = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
     (root || document).querySelectorAll('[data-tema-opcion]').forEach(function (b) {
-      b.setAttribute('aria-checked', String(b.dataset.temaOpcion === t));
+      var m = b.dataset.temaModo; /* v1.2.8.125: opción de un grupo Día o Noche */
+      b.setAttribute('aria-checked', String(b.dataset.temaOpcion === t && (!m || m === modo)));
     });
   }
   /** Fija el tema: setTema('kraft'). Vale para los dos modos. */
@@ -146,6 +147,8 @@
     var b = ev.target.closest && ev.target.closest('[data-tema-opcion]');
     if (!b) return;
     setTema(b.dataset.temaOpcion);
+    /* v1.2.8.125: en los grupos Día y Noche la opción también fija el modo. */
+    if (b.dataset.temaModo === 'light' || b.dataset.temaModo === 'dark') { setTheme(b.dataset.temaModo); syncTemaPicker(); }
     var scope = b.closest('yiqi-apariencia, .modal-panel, .card, section') || document;
     var aviso = scope.querySelector('[data-tema-saved]');
     if (aviso) { aviso.textContent = 'Guardado'; clearTimeout(aviso._t); aviso._t = setTimeout(function () { aviso.textContent = ''; }, 2000); }

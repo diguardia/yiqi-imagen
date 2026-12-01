@@ -4,7 +4,8 @@
          <script src="https://diguardia.github.io/yiqi-imagen/components/apariencia.js" defer></script>
    Necesita yiqi-runtime.js (YiQi.setTheme, YiQi.setTema) y styles.css.
    Dibuja el modo (claro, oscuro, sistema) con íconos y la lista de temas.
-   El tema vale para los dos modos. La lista de temas y sus
+   Los temas van en dos grupos, Día y Noche: tocar uno pone ese tema y ese
+   modo (v1.2.8.125). La lista de temas y sus
    nombres salen del runtime: un tema nuevo o un nombre nuevo se cambian en
    yiqi-imagen y llegan solos a cada app.
    Atributos: sin-atajo (oculta la línea del atajo ⌘⇧L).
@@ -56,17 +57,23 @@
       var nombres = Y.temaNombres || {};
       var bloque = el('div', {});
       bloque.appendChild(el('p', { class: 'card-kicker', style: 'margin:0 0 8px' }, 'Tema'));
+      /* v1.2.8.125: dos grupos, Día y Noche. Tocar un tema pone ese tema y ese modo,
+         así desde la lista se vuelve al claro. Los solo de noche van solo en Noche. */
       var lista = el('div', { class: 'ds-tema-list', role: 'radiogroup', 'aria-label': 'Tema' });
-      Y.temas.forEach(function (k) {
-        var b = el('button', { class: 'ds-tema-opt', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-tema-opcion': k });
-        b.append(nombres[k] || k);
-        var pv = el('span', { class: 'ds-tema-pv', 'data-tema-pv': k, 'aria-hidden': 'true' }, nombres[k] || k);
-        b.appendChild(pv);
-        if ((Y.temasSoloOscuro || []).indexOf(k) >= 0) b.appendChild(el('span', { class: 'ds-tema-hint' }, 'Solo oscuro'));
-        var use = el('span', { class: 'ds-tema-use', 'aria-hidden': 'true' });
-        use.append(el('span', {}, 'Usar'), el('span', {}, 'En uso'));
-        b.appendChild(use);
-        lista.appendChild(b);
+      var soloNoche = Y.temasSoloOscuro || [];
+      [['light', 'Día'], ['dark', 'Noche']].forEach(function (g) {
+        lista.appendChild(el('p', { class: 'ds-tema-grupo' }, g[1]));
+        Y.temas.forEach(function (k) {
+          if (g[0] === 'light' && soloNoche.indexOf(k) >= 0) return;
+          var b = el('button', { class: 'ds-tema-opt', type: 'button', role: 'radio', 'aria-checked': 'false', 'data-tema-opcion': k, 'data-tema-modo': g[0] });
+          b.append(nombres[k] || k);
+          var pv = el('span', { class: 'ds-tema-pv', 'data-tema-pv': k, 'aria-hidden': 'true' }, nombres[k] || k);
+          b.appendChild(pv);
+          var use = el('span', { class: 'ds-tema-use', 'aria-hidden': 'true' });
+          use.append(el('span', {}, 'Usar'), el('span', {}, 'En uso'));
+          b.appendChild(use);
+          lista.appendChild(b);
+        });
       });
       bloque.appendChild(lista);
       this.appendChild(bloque);
@@ -88,8 +95,10 @@
         b.classList.toggle('is-active', on);
         b.setAttribute('aria-checked', String(on));
       });
+      var modo = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
       this.querySelectorAll('[data-tema-opcion]').forEach(function (b) {
-        b.setAttribute('aria-checked', String(b.getAttribute('data-tema-opcion') === t));
+        var m = b.getAttribute('data-tema-modo');
+        b.setAttribute('aria-checked', String(b.getAttribute('data-tema-opcion') === t && (!m || m === modo)));
       });
     }
   }
