@@ -3859,6 +3859,8 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **En vivo.** El runtime escucha el evento `storage`: si otra pestaña o un iframe de la misma página cambia el tema, se aplica sin recargar (v1.2.8.123).
 
+**Barras de datos y de progreso** (`.progress-fill`, `.load-progress-fill`, `.hourly-bar-fill`, `.branch-fill`, `.wl-bar`, `.mockup-bar-fill`, `.ds-dropzone-progress`) usan `--chart-accent`, igual que los gráficos: de noche, el cian apagado (v1.2.8.125).
+
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
 *YiQi ERP · Design System v1.2.8.125 · Última actualización: 01/12/2026*

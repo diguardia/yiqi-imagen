@@ -1776,7 +1776,7 @@ html[data-theme="light"] .kpi-trend-grid { stroke: rgba(16, 36, 54, 0.12); }
   width: 0%;
   height: 100%;
   border-radius: inherit;
-  background: var(--cyan);
+  background: var(--chart-accent, var(--cyan)); /* v1.2.8.125: las barras de datos usan el cian de los gráficos, apagado de noche */
   transition: width 0.35s ease;
 }
 
@@ -2021,12 +2021,12 @@ html[data-theme="light"] textarea:-webkit-autofill {
 .progress-fill {
   height: 100%;
   border-radius: inherit;
-  background: var(--cyan);
+  background: var(--chart-accent, var(--cyan));
 }
 
 /* Barras horizontales unificadas (canal/franja/sucursal) — track visible, fill animado */
 .hourly-bar-track, .branch-bar { height: 4px; border-radius: var(--radius-track); background: var(--line-strong); overflow: hidden; }
-.hourly-bar-fill, .branch-fill { height: 100%; min-width: 5px; border-radius: inherit; background: var(--cyan-night); transform-origin: left center; animation: funnelGrow 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
+.hourly-bar-fill, .branch-fill { height: 100%; min-width: 5px; border-radius: inherit; background: var(--chart-accent, var(--cyan)); transform-origin: left center; animation: funnelGrow 0.8s cubic-bezier(0.22, 0.61, 0.36, 1) both; }
 @media (prefers-reduced-motion: reduce) { .hourly-bar-fill, .branch-fill { animation: none; } }
 
 /* Coherence bars */
@@ -4145,10 +4145,10 @@ a.t-pill:focus-visible{ outline:2px solid var(--cyan-night); outline-offset:2px;
   height: 6px; margin-top: 2px; border-radius: var(--radius-track);
   background: var(--bg-elev); overflow: hidden;
 }
-.wl-bar span { display: block; height: 100%; border-radius: inherit; background: var(--cyan); }
+.wl-bar span { display: block; height: 100%; border-radius: inherit; background: var(--chart-accent, var(--cyan)); }
 .watchlist-card.tone-green .wl-bar span { background: var(--green); }
 .watchlist-card.tone-amber .wl-bar span { background: var(--amber); }
-.watchlist-card.tone-blue  .wl-bar span { background: var(--cyan); }
+.watchlist-card.tone-blue  .wl-bar span { background: var(--chart-accent, var(--cyan)); }
 /* Acento del ícono: fondo tonal, sin borde (§03 borderless). */
 .watchlist-card.tone-green .metric-icon { color: var(--green); background: var(--green-soft); }
 .watchlist-card.tone-amber .metric-icon { color: var(--amber); background: var(--amber-soft); }
@@ -4393,7 +4393,8 @@ button.ds-bottomnav-item { border: 0; background: none; cursor: pointer; font: i
 .ds-fab {
   position: absolute; right: 16px; bottom: 16px; z-index: 30;
   width: 52px; height: 52px; border: none; border-radius: var(--radius-control);
-  background: var(--cyan); color: var(--accent-ink);
+  /* v1.2.8.125: relleno grande, como un gráfico: de noche el cian apagado (--chart-accent) para que no encandile. */
+  background: var(--chart-accent, var(--cyan)); color: var(--accent-ink);
   display: grid; place-items: center; font-size: 22px; cursor: pointer;
   box-shadow: var(--shadow-md);
   transition: transform var(--tr), box-shadow var(--tr);
@@ -4765,7 +4766,7 @@ html[data-theme="light"] .fondo-horizonte { opacity: .38; }
 .mockup-row-info { display: flex; flex-direction: column; gap: 4px; }
 .mockup-loc { color: var(--text); font: 500 12px var(--mono); }
 .mockup-bar-wrap { height: 3px; background: var(--line); border-radius: var(--radius-hairline); margin-top: 2px; overflow: hidden; }
-.mockup-bar-fill { height: 100%; border-radius: var(--radius-hairline); background: var(--cyan); transition: width .9s cubic-bezier(.22,1,.36,1); width: 0; }
+.mockup-bar-fill { height: 100%; border-radius: var(--radius-hairline); background: var(--chart-accent, var(--cyan)); transition: width .9s cubic-bezier(.22,1,.36,1); width: 0; }
 .mockup-qty {
   font: 800 22px var(--display); color: var(--cyan);
   letter-spacing: -.02em; text-align: center;
@@ -5602,7 +5603,7 @@ a.tile-row:hover { background: var(--bg-soft); }
 .ds-dropzone-actions .btn-icon { color: var(--muted); }
 .ds-dropzone-actions .btn-icon:hover { color: var(--text); }
 .ds-dropzone-progress { display: block; height: 3px; margin-top: 7px; border-radius: var(--radius-track); background: var(--line); overflow: hidden; }
-.ds-dropzone-progress > i { display: block; height: 100%; width: 0; background: var(--cyan); border-radius: inherit; transition: width .2s linear; }
+.ds-dropzone-progress > i { display: block; height: 100%; width: 0; background: var(--chart-accent, var(--cyan)); border-radius: inherit; transition: width .2s linear; }
 .ds-dropzone.is-uploading { cursor: default; }
 .ds-dropzone.is-uploading:hover { background: var(--bg-soft); }
 .ds-dropzone-file.is-saved .ds-dropzone-thumb { background: var(--green-soft); color: var(--green); }
