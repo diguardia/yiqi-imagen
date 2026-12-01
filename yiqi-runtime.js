@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.122
+ * YiQi Runtime — v1.2.8.123
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -148,6 +148,13 @@
   /* El tema se pone una vez y vale para los dos modos; se vuelve a aplicar
      si cambia data-theme por si otra pieza lo hubiera quitado. */
   new MutationObserver(applyTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+  /* Otra pestaña o un iframe de la misma página cambió el tema (por ejemplo, las
+     pantallas del showcase): se aplica acá también, sin recargar. */
+  window.addEventListener('storage', function (e) {
+    if (e.key !== TEMA_KEY) return;
+    applyTema(); syncTemaPicker();
+    try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: { tema: getTema() } })); } catch (err) {}
+  });
 
 
   /** Marca el botón activo en el toggle (.theme-opt[data-val]) y sincroniza
@@ -1192,7 +1199,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.122',
+    version: '1.2.8.123',
   };
 
 }(window));
