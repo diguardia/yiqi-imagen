@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.123
+# YiQi Design System — Guía maestra v1.2.8.124
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -812,7 +812,7 @@ img, svg { max-width: 100%; }
 
 ### Menú mobile
 
-El botón hamburguesa es **`.nav-hamburger`** (36×36). Va **a la derecha** del topbar (`.topbar-r`), nunca a la izquierda. Solo visible en **`≤ 980px`**; abre el sidebar como drawer off-canvas **desde la derecha** (mismo lado que el botón), con `.nav-overlay` de backdrop y `.nav-close` para cerrarlo desde adentro.
+**Desde v1.2.8.124, en el ERP el menú se abre desde «Menú» de la barra inferior** (`.ds-bottomnav--app`, ver «En el celular»); la hamburguesa queda para las apps sin barra y se oculta sola si la barra está. El botón hamburguesa es **`.nav-hamburger`** (36×36). Va **a la derecha** del topbar (`.topbar-r`), nunca a la izquierda. Solo visible en **`≤ 980px`**; abre el sidebar como drawer off-canvas **desde la derecha** (mismo lado que el botón), con `.nav-overlay` de backdrop y `.nav-close` para cerrarlo desde adentro.
 
 ```html
 <button class="nav-hamburger" aria-label="Abrir navegación" aria-expanded="false">…</button>
@@ -3855,9 +3855,11 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Abrir el panel.** Un botón con `data-apariencia-abrir` abre el panel lateral armado por `apariencia.js` (título, ×, `<yiqi-apariencia>` y Listo; cierra con Listo, ×, Esc o clic afuera). Así lo usan el catálogo y el showcase, con un `.btn-icon` con ícono de paleta en la barra de arriba (v1.2.8.118).
 
+**En el celular.** Arriba del drawer va el esquema (`.sb-schema`, «Esquema» como en me2), que despliega los esquemas del usuario con un buscador arriba (`.sb-schema-search`); cada módulo es un `.nav-group-head` que abre su `.nav-sublist` sin cerrar el menú. La navegación va en la barra inferior (`.ds-bottomnav--app`: Inicio, Favoritos, Buscar, Avisos y Menú); «Menú» lleva `data-nav-toggle` y abre el drawer, que no repite Inicio ni el buscador. Con la barra, la hamburguesa se oculta sola. La cuenta va al pie del drawer (§35, `.sb-account`): una fila con avatar, nombre y mail que despliega ahí mismo Apariencia, Preferencias y Cerrar sesión; el idioma va en Preferencias. Apariencia abre el panel de temas como hoja desde abajo. El chat de IA se abre con `.ds-chat-fab`, botón flotante abajo a la derecha con la marca del asistente (círculo `--mcp`, globo `.ds-chat-mcp` en blanco, 52 px como el `.ds-fab`): sube sobre la `.ds-bottomnav` y, si hay `.ds-fab`, se apila arriba con 64 px de aire (más de un diámetro). Oculto arriba de 980 px (v1.2.8.124).
+
 **En vivo.** El runtime escucha el evento `storage`: si otra pestaña o un iframe de la misma página cambia el tema, se aplica sin recargar (v1.2.8.123).
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.123 · Última actualización: 01/12/2026*
+*YiQi ERP · Design System v1.2.8.124 · Última actualización: 01/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.123";
+  --ds-version: "1.2.8.124";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -3216,6 +3216,57 @@ a.t-pill:focus-visible{ outline:2px solid var(--cyan-night); outline-offset:2px;
 .sb-theme-switch .theme-opt.active, .sb-theme-switch .theme-option.active{ background:var(--bg-soft); color:var(--text); }
 .sb-copy{ color:var(--muted-2); font:500 10px/1.45 var(--mono); padding-left:2px; }
 
+/* ── Cuenta al pie del menú lateral (§35 · v1.2.8.124) ─────────────────────
+   En el celular el usuario no tiene avatar en la barra: su cuenta va al pie del
+   drawer. La fila (avatar, nombre, mail) despliega las opciones ahí mismo, dentro
+   del drawer, no como menú flotante: así no lo recorta el borde. Apariencia abre
+   el panel de temas (hoja desde abajo en el celular). La conducta la pone
+   yiqi-runtime.js por delegación sobre .sb-account-row. */
+.sb-account{ display:grid; gap:2px; margin-bottom:10px; }
+.sb-account-row{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:6px 10px; border:0; border-radius:var(--radius-item); background:transparent; color:var(--text); text-align:left; cursor:pointer; touch-action:manipulation; }
+@media (hover:hover){ .sb-account-row:hover{ background:var(--bg-soft); } }
+.sb-account-row[aria-expanded="true"]{ background:var(--bg-soft); }
+.sb-account-row:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.sb-account-row .avatar{ width:32px; height:32px; font-size:11px; }
+.sb-account-id{ display:grid; flex:1; min-width:0; }
+.sb-account-name{ font:600 14px var(--sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sb-account-mail{ font:400 12px var(--sans); color:var(--muted-2); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sb-account-chev{ width:16px; height:16px; flex-shrink:0; color:var(--muted); transition:transform .18s ease; }
+.sb-account-row[aria-expanded="true"] .sb-account-chev{ transform:rotate(180deg); }
+.sb-account-panel{ display:grid; gap:2px; padding:4px 0 0; }
+.sb-account-panel .nav-link{ width:100%; text-align:left; }
+@media (prefers-reduced-motion: reduce){ .sb-account-chev{ transition:none; } }
+
+/* ── Módulos que se despliegan y empresa en el menú (§35 · v1.2.8.124) ───────
+   Un módulo es un botón (.nav-group-head) que abre su lista de pantallas
+   (.nav-sublist, §78) ahí mismo. La empresa va arriba del menú: una fila
+   (.sb-schema-row) que despliega las empresas del usuario. Las dos filas abren
+   y cierran con aria-expanded; la conducta la pone yiqi-runtime.js. */
+.nav-group-head{ width:100%; }
+.nav-group-head[aria-expanded="true"]{ color:var(--text); }
+.nav-group-chev{ width:16px; height:16px; flex-shrink:0; margin-left:auto; color:var(--muted); transition:transform .18s ease; }
+.nav-group-head[aria-expanded="true"] .nav-group-chev{ transform:rotate(180deg); }
+.sb-schema{ display:grid; gap:2px; margin-bottom:12px; }
+.sb-schema-row{ display:flex; align-items:center; gap:10px; width:100%; min-height:48px; padding:6px 10px; border:0; border-radius:var(--radius-item); background:transparent; color:var(--text); text-align:left; cursor:pointer; touch-action:manipulation; }
+@media (hover:hover){ .sb-schema-row:hover{ background:var(--bg-soft); } }
+.sb-schema-row[aria-expanded="true"]{ background:var(--bg-soft); }
+.sb-schema-row:focus-visible{ outline:none; box-shadow:var(--focus-ring); }
+.sb-schema-ico{ display:grid; place-items:center; width:32px; height:32px; flex-shrink:0; border-radius:var(--radius-item); background:var(--bg-soft); color:var(--muted); }
+.sb-schema-ico svg{ width:16px; height:16px; }
+.sb-schema-id{ display:grid; flex:1; min-width:0; }
+.sb-schema-kicker{ font:600 10px var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--muted-2); }
+.sb-schema-name{ font:600 14px var(--sans); overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.sb-schema-row .nav-group-chev{ margin-left:0; }
+.sb-schema-row[aria-expanded="true"] .nav-group-chev{ transform:rotate(180deg); }
+/* Buscador de la lista de esquemas: en me2 un usuario puede tener muchos (v1.2.8.124). */
+.sb-schema-search{ height:34px; width:calc(100% + 32px); margin:0 0 4px -32px; }
+/* Apariencia: el atajo de teclado no se muestra en pantallas táctiles. */
+@media (hover: none){ .ds-apariencia-atajo{ display:none; } }
+.sb-schema-list{ display:grid; gap:0; padding:2px 0 4px 42px; }
+.sb-schema-list .nav-link{ width:100%; min-height:34px; text-align:left; }
+.sb-schema-list .nav-link[aria-current="true"]{ color:var(--text); font-weight:600; }
+@media (prefers-reduced-motion: reduce){ .nav-group-chev{ transition:none; } }
+
 .card-flush{ background:transparent; box-shadow:none; border:none; padding:0; }
 
 /* Sidebar · navegación (panel) — sync */
@@ -4322,6 +4373,18 @@ a.t-pill:focus-visible{ outline:2px solid var(--cyan-night); outline-offset:2px;
 .ds-bottomnav-item span { font: 500 9.5px var(--sans); }
 .ds-bottomnav-item.is-active { color: var(--cyan); }
 .ds-bottomnav-item:focus-visible { outline: 2px solid var(--cyan-night); outline-offset: 2px; border-radius: var(--radius-item); }
+button.ds-bottomnav-item { border: 0; background: none; cursor: pointer; font: inherit; }
+/* .ds-bottomnav--app — la barra de la app en el celular (v1.2.8.124). Reemplaza a la
+   hamburguesa: fija abajo, «Menú» abre el drawer (data-nav-toggle, lo conecta el
+   runtime). Arriba de 980 px no se muestra. El contenido deja lugar abajo y el
+   botón de acción sube, como el del chat. */
+.ds-bottomnav--app { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-nav); }
+@media (min-width: 981px) { .ds-bottomnav--app { display: none; } }
+@media (max-width: 980px) {
+  body:has(.ds-bottomnav--app) .nav-hamburger { display: none; }
+  body:has(.ds-bottomnav--app) .content { padding-bottom: calc(196px + env(safe-area-inset-bottom, 0px)); }
+  body:has(.ds-bottomnav--app) .ds-fab { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+}
 
 /* ── .ds-fab — accion primaria flotante ────────────────────────────────
       UNA sola por pantalla: en mobile es el unico relleno cyan solido,
@@ -4346,10 +4409,36 @@ a.t-pill:focus-visible{ outline:2px solid var(--cyan-night); outline-offset:2px;
   font: 500 11px var(--sans); color: var(--muted); text-decoration: none; }
 .ds-fab-action i, .ds-fab-action .ds-fab-mini {
   width: 38px; height: 38px; border-radius: var(--radius-control);
-  background: var(--bg-elev-2); color: var(--cyan);
+  background: var(--bg-elev-2); color: var(--text);
   display: grid; place-items: center; font-size: 16px; box-shadow: var(--shadow-sm);
 }
 @media (prefers-reduced-motion: reduce) { .ds-fab { transition: none; } .ds-fab:active { transform: none; } }
+
+/* ── .ds-chat-fab — abrir el chat de IA en el celular (v1.2.8.124) ───────
+      Botón flotante secundario con la marca del asistente (.ds-chat-mark):
+      círculo terracota --mcp con el globo en blanco. No es cian: el relleno cian
+      es del .ds-fab, uno por pantalla. Abajo a la derecha; sube por
+      encima de la .ds-bottomnav, y si la pantalla tiene .ds-fab se apila
+      arriba, separado por más de un diámetro (64 px) para que no se lean como un par. Redondo y del mismo tamaño que el .ds-fab (52 px). Solo en el celular: en escritorio el chat se abre
+      desde la barra superior. Es el mismo disparador que .ds-chat-trigger. */
+.ds-chat-fab {
+  position: fixed; z-index: 31;
+  right: max(16px, calc(env(safe-area-inset-right, 0px) + 16px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  width: 52px; height: 52px; border: 0; border-radius: var(--radius-control);
+  background: var(--mcp); color: var(--text-white);
+  display: grid; place-items: center; cursor: pointer;
+  box-shadow: var(--shadow-md); touch-action: manipulation;
+  transition: transform var(--tr), box-shadow var(--tr);
+}
+.ds-chat-fab .ds-chat-mcp { width: 22px; height: 22px; }
+.ds-chat-fab:active { transform: scale(.96); }
+.ds-chat-fab:focus-visible { outline: 2px solid var(--mcp); outline-offset: 3px; }
+body:has(.ds-bottomnav) .ds-chat-fab { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ds-fab) .ds-chat-fab { bottom: calc(132px + env(safe-area-inset-bottom, 0px)); }
+body:has(.ds-bottomnav):has(.ds-fab) .ds-chat-fab { bottom: calc(244px + env(safe-area-inset-bottom, 0px)); }
+@media (min-width: 981px) { .ds-chat-fab { display: none; } }
+@media (prefers-reduced-motion: reduce) { .ds-chat-fab { transition: none; } .ds-chat-fab:active { transform: none; } }
 
 /* ── .ds-sheet — hoja inferior ─────────────────────────────────────────
       Acciones sobre un item sin cambiar de pantalla. La manija dice que

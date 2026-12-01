@@ -47,7 +47,7 @@
       });
       modo.appendChild(grupo);
       if (!this.hasAttribute('sin-atajo') && Y.shortcuts && Y.shortcuts.enabled('theme')) {
-        var at = el('p', { style: 'margin:8px 0 0;color:var(--muted);font-size:12px' });
+        var at = el('p', { class: 'ds-apariencia-atajo', style: 'margin:8px 0 0;color:var(--muted);font-size:12px' });
         at.append('Atajo: ', el('kbd', { class: 'ds-kbd' }, Y.shortcuts.themeLabel()), ' alterna claro y oscuro.');
         modo.appendChild(at);
       }

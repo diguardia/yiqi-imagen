@@ -545,6 +545,7 @@
 
   <div class="sc-tabs" id="scTabs" role="tablist" aria-label="Vistas del showcase">
     <div class="sc-tabs-inner">
+    <button class="sc-tab" role="tab" id="sctab-movil" aria-controls="tab-movil" data-target="tab-movil" aria-selected="false"><i class="ph ph-device-mobile"></i> Móvil</button>
     <button class="sc-tab" role="tab" id="sctab-primitivos" aria-controls="tab-primitivos" data-target="tab-primitivos" aria-selected="false"><i class="ph ph-cube"></i> Primitivos</button>
     <button class="sc-tab" role="tab" id="sctab-mockups" aria-controls="tab-mockups" data-target="tab-mockups" aria-selected="true"><i class="ph ph-squares-four"></i> Mockups</button>
     <button class="sc-tab" role="tab" id="sctab-pantallas" aria-controls="tab-pantallas" data-target="tab-pantallas" aria-selected="false"><i class="ph ph-app-window"></i> YiQi Frontend</button>
@@ -554,7 +555,6 @@
     <button class="sc-tab" role="tab" id="sctab-galeria" aria-controls="tab-galeria" data-target="tab-galeria" aria-selected="false"><i class="ph ph-chart-donut"></i> Galería</button>
     <button class="sc-tab" role="tab" id="sctab-tablas" aria-controls="tab-tablas" data-target="tab-tablas" aria-selected="false"><i class="ph ph-table"></i> Tablas</button>
     <button class="sc-tab" role="tab" id="sctab-iconos" aria-controls="tab-iconos" data-target="tab-iconos" aria-selected="false"><i class="ph ph-smiley"></i> Iconos</button>
-    <button class="sc-tab" role="tab" id="sctab-movil" aria-controls="tab-movil" data-target="tab-movil" aria-selected="false"><i class="ph ph-device-mobile"></i> Móvil</button>
     <button class="sc-tab" role="tab" id="sctab-marketplace" aria-controls="tab-marketplace" data-target="tab-marketplace" aria-selected="false"><i class="ph ph-storefront"></i> Marketplace</button>
     <button class="sc-tab" role="tab" id="sctab-botones" aria-controls="tab-botones" data-target="tab-botones" aria-selected="false"><i class="ph ph-cursor-click"></i> Botones</button>
     <button class="sc-tab" role="tab" id="sctab-sitio" aria-controls="tab-sitio" data-target="tab-sitio" aria-selected="false"><i class="ph ph-globe"></i> Sitio</button>
@@ -577,6 +577,7 @@
   </div>
   <div class="sc-drawer-group">
     <span class="sc-drawer-label">Secciones</span>
+    <button class="sc-drawer-link" data-tab="tab-movil"><i class="ph ph-device-mobile"></i> Móvil</button>
     <button class="sc-drawer-link" data-tab="tab-primitivos"><i class="ph ph-cube"></i> Primitivos</button>
     <button class="sc-drawer-link" data-tab="tab-mockups"><i class="ph ph-squares-four"></i> Mockups</button>
     <button class="sc-drawer-link" data-tab="tab-pantallas"><i class="ph ph-app-window"></i> YiQi Frontend</button>
@@ -586,7 +587,6 @@
     <button class="sc-drawer-link" data-tab="tab-galeria"><i class="ph ph-chart-donut"></i> Galería</button>
     <button class="sc-drawer-link" data-tab="tab-tablas"><i class="ph ph-table"></i> Tablas</button>
     <button class="sc-drawer-link" data-tab="tab-iconos"><i class="ph ph-smiley"></i> Iconos</button>
-      <button class="sc-drawer-link" data-tab="tab-movil"><i class="ph ph-device-mobile"></i> Móvil</button>
     <button class="sc-drawer-link" data-tab="tab-sitio"><i class="ph ph-globe"></i> Sitio</button>
   </div>
   <div class="sc-drawer-group">
@@ -1331,7 +1331,7 @@
         </div>
       </div>
           <div class="sc-card-h cat-mt-18"><span class="sc-card-title">Shell en celular</span><button type="button" class="ds-copy" data-ds-copy="card" aria-label="Copiar estructura del componente" title="Copiar estructura"><i class="ph ph-copy"></i></button></div>
-      <p class="sc-card-sub">Mismo shell bajo 980px: el nombre de la app se centra y el menú entra desde la derecha con el botón. Sale de <code class="sc-mono">shell-mobile.html</code>, que consume <code class="sc-mono">styles.css</code>.</p>
+      <p class="sc-card-sub">Mismo shell bajo 980px: el nombre de la app se centra, la navegación va en la barra inferior y «Menú» abre el drawer desde la derecha. El chat de IA se abre con el botón flotante terracota de abajo a la derecha. Sale de <code class="sc-mono">shell-mobile.html</code>, que consume <code class="sc-mono">styles.css</code>.</p>
       <style>
         /* Mockup de telefono en CSS: sin imagenes. Proporcion 9:16 (390x693).
            Es cromo de la documentacion, no del Design System. */
@@ -1359,7 +1359,10 @@
           <div class="phone"><div class="screen"><span class="island" aria-hidden="true"></span><iframe src="shell-mobile.html?notch=47" title="Shell de app en celular · menú cerrado"></iframe></div></div></div>
         <div><div class="ph-h">Menú abierto</div>
           <div class="phone"><div class="screen"><span class="island" aria-hidden="true"></span><iframe src="shell-mobile.html?notch=47&amp;open=1" title="Shell de app en celular · menú abierto"></iframe></div></div></div>
+        <div><div class="ph-h">Chat con botón de acción</div>
+          <div class="phone"><div class="screen"><span class="island" aria-hidden="true"></span><iframe src="shell-mobile.html?notch=47&amp;accion=1" title="Shell de app en celular · chat con botón de acción"></iframe></div></div></div>
       </div>
+      <div class="cat-mt-10 cat-d-flex cat-jc-flex-end"><a class="ds-xref" href="../yiqi-design-system.html#chat-fab"><i class="ph ph-anchor-simple"></i> Ver fuente · §35 Chat de IA en el celular</a></div>
       <script>
         (function () {
           var frames = document.querySelectorAll('#sc-shellmob-phones iframe');
@@ -2759,7 +2762,7 @@
           </div></div>
         <div class="cat-mt-10 cat-d-flex cat-jc-flex-end"><a class="ds-xref" href="../yiqi-design-system.html#nav-movil"><i class="ph ph-anchor-simple"></i> Ver fuente · §67</a></div></div>
       <div class="card"><div class="card-h"><span class="card-t">Menú lateral</span><span class="pill">Drawer</span><button type="button" class="ds-copy" data-ds-copy="card" aria-label="Copiar estructura del componente" title="Copiar estructura"><i class="ph ph-copy"></i></button></div>
-        <div class="card-when">El shell móvil del sistema: <code class="sc-mono">.sidebar</code> sobre <code class="sc-mono">.nav-overlay</code>. Entra desde el borde y el fondo se oscurece; se cierra tocando afuera.</div>
+        <div class="card-when">El shell móvil del sistema: <code class="sc-mono">.sidebar</code> sobre <code class="sc-mono">.nav-overlay</code>. Entra desde el borde y el fondo se oscurece; se cierra tocando afuera. Al pie, la cuenta (<code class="sc-mono">.sb-account</code>) despliega idioma, Apariencia y cerrar sesión.</div>
         <div class="nv"><div class="nv-lab">Shell móvil · §35</div>
           <div class="nv-drawer">
             <div class="nv-dr">
@@ -2769,6 +2772,8 @@
               <a><i class="ph ph-bank"></i>Finanzas</a>
               <b class="cat-mt-6">Soporte</b>
               <a><i class="ph ph-headset"></i>Ayuda ERP</a>
+              <b class="cat-mt-6">Cuenta</b>
+              <a><i class="ph ph-user-circle"></i>Sebasti&aacute;n</a>
             </div>
             <div class="nv-scrim"></div>
           </div></div>
@@ -2795,6 +2800,21 @@
             <button class="ds-fab" type="button" aria-label="Nueva acción"><i class="ph ph-plus"></i></button>
           </div></div>
         <div class="cat-mt-10 cat-d-flex cat-jc-flex-end"><a class="ds-xref" href="../yiqi-design-system.html#nav-movil"><i class="ph ph-anchor-simple"></i> Ver fuente · §67</a></div></div>
+      <div class="card" id="card-chat-fab"><div class="card-h"><span class="card-t">Chat de IA</span><span class="pill">FAB</span><button type="button" class="ds-copy" data-ds-copy="card" aria-label="Copiar estructura del componente" title="Copiar estructura"><i class="ph ph-copy"></i></button></div>
+        <div class="card-when">Abre el chat en el celular. La marca del asistente, no cian: si hay botón de acción, se apila arriba, del mismo tamaño.</div>
+        <div class="nv"><div class="nv-lab">.ds-chat-fab · sobre la barra y el botón de acción</div>
+          <div class="cat-pos-relative cat-bg-bg-elev-2 cat-r-radius-sm" style="height:330px;overflow:hidden">
+            <button class="ds-chat-fab" type="button" aria-label="Asistente de IA" style="position:absolute;display:grid;right:14px;bottom:238px"><span class="ds-chat-mcp" aria-hidden="true"></span></button>
+            <button class="ds-fab" type="button" aria-label="Nueva acción" style="right:14px;bottom:122px"><i class="ph ph-plus"></i></button>
+            <nav class="ds-bottomnav" aria-label="Navegación de ejemplo" style="position:absolute;left:0;right:0;bottom:0;padding-bottom:9px">
+              <a class="ds-bottomnav-item is-active"><i class="ph ph-house"></i><span>Inicio</span></a>
+              <a class="ds-bottomnav-item"><i class="ph ph-star"></i><span>Favoritos</span></a>
+              <a class="ds-bottomnav-item"><i class="ph ph-magnifying-glass"></i><span>Buscar</span></a>
+              <a class="ds-bottomnav-item"><i class="ph ph-bell"></i><span>Avisos</span></a>
+              <a class="ds-bottomnav-item"><i class="ph ph-list"></i><span>Menú</span></a>
+            </nav>
+          </div></div>
+        <div class="cat-mt-10 cat-d-flex cat-jc-flex-end"><a class="ds-xref" href="../yiqi-design-system.html#chat-fab"><i class="ph ph-anchor-simple"></i> Ver fuente · §35</a></div></div>
       <div class="card"><div class="card-h"><span class="card-t">Bottom sheet</span><span class="pill">Sheet</span><button type="button" class="ds-copy" data-ds-copy="card" aria-label="Copiar estructura del componente" title="Copiar estructura"><i class="ph ph-copy"></i></button></div>
         <div class="card-when">Acciones sobre un ítem sin cambiar de pantalla. La manija dice que se arrastra.</div>
         <div class="nv cat-pb-0">
@@ -2813,7 +2833,7 @@
         <div class="nv"><div class="nv-lab">Dropdown · §24</div>
           <div class="cat-pos-relative cat-minh-170">
             <div class="nv-dots"><i class="ph ph-dots-three-vertical"></i></div>
-            <div class="pr-menu open cat-pos-relative cat-top-0 cat-left-auto cat-ml-auto cat-w-184">
+            <div class="pr-menu open cat-pos-relative cat-top-0 cat-left-auto cat-ml-auto cat-w-184" data-pr-static>
               <button class="pr-menu-item" type="button"><i class="ph ph-pencil-simple"></i>Editar</button>
               <button class="pr-menu-item" type="button"><i class="ph ph-copy"></i>Duplicar</button>
               <div class="pr-menu-sep"></div>
@@ -3436,7 +3456,7 @@
 /* ── Primitivos interactivos ── */
 (function(){
   // Dropdown / Popover (data-pr-menu toggles next .pr-menu)
-  function closeAll(except){ document.querySelectorAll('.pr-menu.open').forEach(function(m){ if(m!==except){ m.classList.remove('open'); var b=m.parentNode.querySelector('[data-pr-menu]'); if(b) b.setAttribute('aria-expanded','false'); } }); }
+  function closeAll(except){ /* [data-pr-static]: menú de muestra que queda abierto */ document.querySelectorAll('.pr-menu.open:not([data-pr-static])').forEach(function(m){ if(m!==except){ m.classList.remove('open'); var b=m.parentNode.querySelector('[data-pr-menu]'); if(b) b.setAttribute('aria-expanded','false'); } }); }
   document.querySelectorAll('[data-pr-menu]').forEach(function(btn){
     var menu=btn.parentNode.querySelector('.pr-menu'); if(!menu) return;
     btn.setAttribute('aria-haspopup','true'); btn.setAttribute('aria-expanded','false');

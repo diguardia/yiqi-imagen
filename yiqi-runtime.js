@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.123
+ * YiQi Runtime — v1.2.8.124
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -150,6 +150,16 @@
   new MutationObserver(applyTema).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   /* Otra pestaña o un iframe de la misma página cambió el tema (por ejemplo, las
      pantallas del showcase): se aplica acá también, sin recargar. */
+  /* Menú del celular (§35): la cuenta, la empresa y cada módulo abren y cierran
+     su lista con aria-expanded y aria-controls. */
+  document.addEventListener('click', function (e) {
+    var row = e.target.closest && e.target.closest('.sb-account-row, .sb-schema-row, .nav-group-head');
+    if (!row) return;
+    var panel = document.getElementById(row.getAttribute('aria-controls'));
+    var open = row.getAttribute('aria-expanded') !== 'true';
+    row.setAttribute('aria-expanded', String(open));
+    if (panel) panel.hidden = !open;
+  });
   window.addEventListener('storage', function (e) {
     if (e.key !== TEMA_KEY) return;
     applyTema(); syncTemaPicker();
@@ -362,23 +372,24 @@
 
 
   /* ── Drawer de navegación (mobile) ─────────────────────────────
-     Conecta .nav-hamburger + .sidebar + .nav-overlay. Idempotente. */
+     Conecta .nav-hamburger o «Menú» de la barra inferior ([data-nav-toggle],
+     v1.2.8.124) + .sidebar + .nav-overlay. Idempotente. */
   function initNavDrawer(root) {
     var scope  = root || document;
-    var btn    = scope.querySelector('.nav-hamburger');
+    var btns   = scope.querySelectorAll('.nav-hamburger, [data-nav-toggle]');
     var side   = scope.querySelector('.sidebar');
     var scrim  = scope.querySelector('.nav-overlay');
     var close  = scope.querySelector('.nav-close');
-    if (!btn || !side || !scrim || btn.dataset.navDrawer) return;
-    btn.dataset.navDrawer = '1';
+    if (!btns.length || !side || !scrim || side.dataset.navDrawer) return;
+    side.dataset.navDrawer = '1';
 
     function set(open) {
       side.classList.toggle('is-open', open);
       scrim.classList.toggle('is-open', open);
-      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      Array.prototype.forEach.call(btns, function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); });
     }
-    btn.addEventListener('click', function () {
-      set(!side.classList.contains('is-open'));
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener('click', function () { set(!side.classList.contains('is-open')); });
     });
     scrim.addEventListener('click', function () { set(false); });
     if (close) close.addEventListener('click', function () { set(false); });
@@ -386,7 +397,8 @@
       if (e.key === 'Escape') set(false);
     });
     side.addEventListener('click', function (e) {
-      if (e.target.closest('.nav-link')) set(false);
+      /* Navegar cierra el menú; abrir un módulo o Apariencia no (v1.2.8.124). */
+      if (e.target.closest('.nav-link:not(.nav-group-head):not([data-apariencia-abrir])')) set(false);
     });
     return set;
   }
@@ -1199,7 +1211,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.123',
+    version: '1.2.8.124',
   };
 
 }(window));
