@@ -3183,7 +3183,8 @@
   var inst=[], modalChart=null, chartIO=null;
   function fade(c,a){ c=(c||'').trim(); if(c.charAt(0)==='#'){ if(c.length===4){ c='#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]; } var n=parseInt(c.slice(1),16); return 'rgba('+((n>>16)&255)+','+((n>>8)&255)+','+(n&255)+','+a+')'; } return c; }
   function pal(){ var cs=getComputedStyle(document.documentElement), g=function(n){return cs.getPropertyValue(n).trim();};
-    var t={ cyan:g('--cyan'), green:g('--green'), amber:g('--amber'), indigo:g('--indigo'), red:g('--red'), blue:g('--blue'), muted:g('--muted-2'), tick:g('--muted') };
+    /* El cian de los gráficos es --chart-accent: de noche, más apagado que el de la marca (v1.2.8.121). */
+    var t={ cyan:g('--chart-accent')||g('--cyan'), green:g('--green'), amber:g('--amber'), indigo:g('--indigo'), red:g('--red'), blue:g('--blue'), muted:g('--muted-2'), tick:g('--muted') };
     t.grid=fade(t.tick,.14); return t; }
   function registry(){ var p=pal(); return {
     scDonut:{title:'Participación por origen', type:'doughnut', labels:['POS','Web','App','Mayorista','Otros'], data:[38,27,18,12,5], colors:[p.cyan,p.green,p.amber,p.indigo,p.muted], fmt:function(v){return v+'%';}},
@@ -3744,7 +3745,8 @@
 <script>
 (function(){
 
-function gv(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim();}
+/* En los gráficos, el cian es --chart-accent: de noche, más apagado que el de la marca (v1.2.8.121). */
+function gv(n){var cs=getComputedStyle(document.documentElement);if(n==='--cyan'){var a=cs.getPropertyValue('--chart-accent').trim();if(a)return a;}return cs.getPropertyValue(n).trim();}
 function hexToRgba(h,a){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');var n=parseInt(h,16);return 'rgba('+(n>>16&255)+','+(n>>8&255)+','+(n&255)+','+a+')';}
 function hexMix(h1,h2,t){var a=parseInt(h1.replace('#',''),16),b=parseInt(h2.replace('#',''),16);
   return 'rgb('+Math.round((a>>16&255)+((b>>16&255)-(a>>16&255))*t)+','+Math.round((a>>8&255)+((b>>8&255)-(a>>8&255))*t)+','+Math.round((a&255)+((b&255)-(a&255))*t)+')';}

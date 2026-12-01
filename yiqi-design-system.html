@@ -3695,7 +3695,7 @@ document.querySelectorAll(<span style="color:var(--green)">'.kpi-block'</span>).
         labels:['Ene','Feb','Mar','Abr','May','Jun'],
         datasets:[{
           data:[28,45,39,61,55,78],
-          borderColor:getCSSVar('--cyan')||'#00ccff',
+          borderColor:getCSSVar('--chart-accent')||getCSSVar('--cyan')||'#00ccff',
           borderWidth:2.5, pointRadius:0, pointHoverRadius:4,
           tension:.35, fill:false
         }]
@@ -3713,7 +3713,7 @@ document.querySelectorAll(<span style="color:var(--green)">'.kpi-block'</span>).
 
     // Donut
     if(donutInst) donutInst.destroy();
-    var cyan    = getCSSVar('--cyan')    ||'#00ccff';
+    var cyan    = getCSSVar('--chart-accent')||getCSSVar('--cyan')||'#00ccff'; /* de noche, el cian apagado de los gráficos */
     var green   = getCSSVar('--green')   ||'#15d49c';
     var amber   = getCSSVar('--amber')   ||'#ffb020';
     donutInst = new Chart(document.getElementById('demoDonut'),{
