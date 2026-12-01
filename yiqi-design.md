@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.124
+# YiQi Design System — Guía maestra v1.2.8.125
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -3835,15 +3835,15 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 |---|---|---|
 | YiQi | El DS tal cual, sin `data-tema` | El DS tal cual |
 | Kraft | Papel `#e7dfd1`, tarjetas `#f3eee4`, acento cian de YiQi (hereda, no declara acento) | Marrón poco saturado `#1c1a16`, acento cian de YiQi |
-| Concreto | Gris hormigón `#d3d1cc`, acento cian de YiQi | Gris casi neutro `#262624`, acento cian de YiQi |
+| Concreto | Como YiQi (solo oscuro, v1.2.8.125) | Gris casi neutro `#262624`, acento cian de YiQi |
 | Plasma | Violeta claro, acento ciruela | Violeta oscuro, acento rosado |
-| Acero | Gris `#e2e2e2`, acento cian de YiQi | Gris medio `#1f1f1f`, acento cian de YiQi |
-| Neutro | Gris `#ededed`, acento cian de YiQi | Negro puro `#000000`, texto `#ececec`, acento cian de YiQi |
-| Silicio | Gris azulado `#e0e6ee`, acento cian de YiQi | Azul de oblea `#151d28`, acento cian de YiQi |
-| Grafito | Gris frío `#d6dbe2`, acento cian de YiQi | Gris lápiz `#26282b`, acento cian de YiQi |
+| Neutro | Como YiQi (solo oscuro) | Negro puro `#000000`, texto `#ececec`, acento cian de YiQi |
+| Silicio | Como YiQi (solo oscuro) | Azul de oblea `#151d28`, acento cian de YiQi |
+| Grafito | Como YiQi (solo oscuro) | Gris lápiz `#26282b`, acento cian de YiQi |
 | Volt | Neutro, acento violeta eléctrico `#5b3cff` | Negro, acento lima `#caf04c` |
 
 **Reglas**
+- Un tema que de día no se distingue de YiQi es solo de noche: Concreto, Neutro, Grafito y Silicio. En el panel llevan «Solo oscuro» (`.ds-tema-hint`). Acero salió en v1.2.8.125 por lo mismo; quien lo tenía guardado pasa a Concreto.
 - El acento nunca es rojo, ámbar ni verde: son los estados, y los estados no cambian con el tema.
 - Si un acento no se lee sobre claro, cambia de color en vez de oscurecerse (Volt: lima de noche, violeta de día).
 - La Q del logo sigue cian en todos los temas.
@@ -3861,5 +3861,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.124 · Última actualización: 01/12/2026*
+*YiQi ERP · Design System v1.2.8.125 · Última actualización: 01/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

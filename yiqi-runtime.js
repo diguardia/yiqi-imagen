@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.124
+ * YiQi Runtime — v1.2.8.125
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -105,16 +105,19 @@
      guarda en 'yiqi-tema' y se pone en <html> como data-tema. YiQi es el DS
      tal cual: sin data-tema. */
   var TEMA_KEY = 'yiqi-tema';
-  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'concreto': 'Concreto', 'acero': 'Acero', 'neutro': 'Neutro', 'silicio': 'Silicio', 'grafito': 'Grafito', 'plasma': 'Plasma', 'volt': 'Volt' };
+  var TEMA_NOMBRES = { 'yiqi': 'YiQi', 'kraft': 'Kraft', 'concreto': 'Concreto', 'neutro': 'Neutro', 'silicio': 'Silicio', 'grafito': 'Grafito', 'plasma': 'Plasma', 'volt': 'Volt' };
   /* Orden del menú: YiQi primero (predeterminado), después la familia del cian de más
      cálido a más frío, y al final los de otro acento. */
-  var TEMAS = ['yiqi', 'kraft', 'concreto', 'acero', 'neutro', 'grafito', 'silicio', 'plasma', 'volt'];
+  var TEMAS = ['yiqi', 'kraft', 'concreto', 'neutro', 'grafito', 'silicio', 'plasma', 'volt'];
+  /* v1.2.8.125: estos cuatro son variantes de noche; de día se ven como YiQi (Acero sale: no se distinguía). */
+  var TEMAS_SOLO_OSCURO = ['concreto', 'neutro', 'grafito', 'silicio'];
   function getTema() {
     var v = null;
     try { v = localStorage.getItem(TEMA_KEY); } catch (e) {}
     /* Hasta v1.2.8.114 se guardaba {dia, noche}: se toma el de noche. */
     if (v && v.charAt(0) === '{') { try { var o = JSON.parse(v); v = o.noche || o.dia; } catch (e) { v = null; } }
     if (v === 'kraft-azul' || v === 'kraft-cian') v = 'kraft'; /* nombres anteriores, hasta v1.2.8.121 */
+    if (v === 'acero') v = 'concreto'; /* Acero sale en v1.2.8.125: el gris más parecido */
     return TEMAS.indexOf(v) >= 0 ? v : 'yiqi';
   }
   function applyTema() {
@@ -1181,6 +1184,7 @@
     getTema:      getTema,
     temas:        TEMAS,
     temaNombres:  TEMA_NOMBRES,
+    temasSoloOscuro: TEMAS_SOLO_OSCURO,
 
     cycleTheme:   cycleTheme,
     toggleTheme:  toggleTheme,
@@ -1211,7 +1215,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.124',
+    version: '1.2.8.125',
   };
 
 }(window));

@@ -62,6 +62,7 @@
         b.append(nombres[k] || k);
         var pv = el('span', { class: 'ds-tema-pv', 'data-tema-pv': k, 'aria-hidden': 'true' }, nombres[k] || k);
         b.appendChild(pv);
+        if ((Y.temasSoloOscuro || []).indexOf(k) >= 0) b.appendChild(el('span', { class: 'ds-tema-hint' }, 'Solo oscuro'));
         var use = el('span', { class: 'ds-tema-use', 'aria-hidden': 'true' });
         use.append(el('span', {}, 'Usar'), el('span', {}, 'En uso'));
         b.appendChild(use);
