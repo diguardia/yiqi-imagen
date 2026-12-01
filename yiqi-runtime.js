@@ -136,6 +136,9 @@
     try { localStorage.setItem(TEMA_KEY, v); } catch (e) {}
     applyTema();
     syncTemaPicker();
+    /* v1.2.8.125: un tema solo de noche elegido de día pasa la página a oscuro;
+       si no, el usuario lo elige y no ve ningún cambio. */
+    if (TEMAS_SOLO_OSCURO.indexOf(v) >= 0 && document.documentElement.getAttribute('data-theme') === 'light') setTheme('dark');
     try { document.dispatchEvent(new CustomEvent('yiqi:temachange', { detail: { tema: v } })); } catch (e) {}
   }
   /* Al tocar se aplica y se guarda. Un [data-tema-saved] cercano avisa «Guardado». */
