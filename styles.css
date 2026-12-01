@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.125";
+  --ds-version: "1.2.8.126";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -4483,6 +4483,25 @@ body:has(.ds-bottomnav):has(.ds-fab) .ds-chat-fab { bottom: calc(244px + env(saf
   background: transparent; color: var(--muted); display: grid; place-items: center; font-size: 17px; cursor: pointer; }
 @media (hover: hover) { .ds-appbar-actions button:hover { background: var(--bg-soft); color: var(--text); } }
 .ds-appbar-actions button:focus-visible { outline: 2px solid var(--cyan-night); outline-offset: 2px; }
+
+/* ── .ds-navlist — lista de secciones (v1.2.8.126) ─────────────────────
+      En el celular, las pestañas de Preferencias no entraban en 358 px:
+      «Asistente de IA» quedaba cortado sin señal de que había más. Cuando
+      las secciones de una pantalla de configuración no entran en una fila,
+      van en esta lista y cada una abre su pantalla con .ds-appbar (volver
+      a la izquierda). Las pestañas de una ficha de registro no cambian.
+      Sin líneas entre filas: la tarjeta agrupa y el alto separa. */
+.ds-navlist { display: grid; margin: 0; padding: 4px 0; list-style: none;
+  border-radius: var(--radius-card); background: var(--card-bg); }
+.ds-navlist-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 50px;
+  padding: 0 14px 0 16px; border: none; border-radius: var(--radius-item); background: transparent;
+  font: 500 14px var(--sans); color: var(--text); text-align: left; text-decoration: none; cursor: pointer;
+  transition: background var(--tr); }
+.ds-navlist-item > .ph:first-child { flex: none; font-size: 20px; color: var(--muted); }
+.ds-navlist-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-navlist-go { flex: none; font-size: 16px; color: var(--muted-2); }
+@media (hover: hover) { .ds-navlist-item:hover { background: var(--bg-soft); } }
+.ds-navlist-item:focus-visible { outline: 2px solid var(--cyan-night); outline-offset: -2px; }
 
 /* ── .fondo-malla — wireframe 3D de fondo, rota con el scroll ──────────
       El canvas lo crea components/fondo-malla.js; esta clase solo lo ubica.

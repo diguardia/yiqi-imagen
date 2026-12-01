@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.125
+# YiQi Design System — Guía maestra v1.2.8.126
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -2240,6 +2240,33 @@ aunque en castellano las dos se digan «tabs».
 ```
 
 
+### Lista de secciones · `.ds-navlist` *(nuevo en v1.2.8.126)*
+
+En el celular, las pestañas de Preferencias no entraban en 358 px: «Asistente de IA»
+quedaba cortado y nada decía que había más. **Cuando las secciones de una pantalla de
+configuración no entran en una fila, van en `.ds-navlist`**, y cada una abre su pantalla
+con `.ds-appbar` (volver a la izquierda, el nombre de la sección como título). Las
+pestañas de una ficha de registro siguen en una fila que se desliza.
+
+- Tarjeta `--card-bg` con `--radius-card`. Filas de 50 px como mínimo, **sin líneas entre
+  filas**: la tarjeta agrupa y el alto separa.
+- Ícono de 20 px en `--muted`, nombre en 14 px `--text`, flecha `ph-caret-right` en
+  `--muted-2`. La flecha dice que la fila abre otra pantalla.
+- Hover solo con `@media (hover: hover)`; foco con `--cyan-night`.
+
+```html
+<nav class="ds-navlist" aria-label="Preferencias">
+  <a class="ds-navlist-item" href="#perfil"><i class="ph ph-user"></i><span class="ds-navlist-text">Perfil</span><i class="ph ph-caret-right ds-navlist-go" aria-hidden="true"></i></a>
+  <a class="ds-navlist-item" href="#notificaciones"><i class="ph ph-bell"></i><span class="ds-navlist-text">Notificaciones</span><i class="ph ph-caret-right ds-navlist-go" aria-hidden="true"></i></a>
+</nav>
+
+<!-- Al tocar una fila -->
+<header class="ds-appbar">
+  <button class="ds-appbar-back" type="button" aria-label="Volver a Preferencias"><i class="ph ph-caret-left"></i></button>
+  <div class="ds-appbar-t"><strong>Perfil</strong><span>Preferencias</span></div>
+</header>
+```
+
 ## 31. Bloque destacado — spotlight *(nuevo en v1.2.8.35)*
 
 La sección estrella de una landing: el argumento a la izquierda, la prueba a la
@@ -3863,5 +3890,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.125 · Última actualización: 01/12/2026*
+*YiQi ERP · Design System v1.2.8.126 · Última actualización: 01/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
