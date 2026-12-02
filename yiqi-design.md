@@ -1486,6 +1486,7 @@ Reglas:
 | `ph-handshake` | Comercial / CRM |
 | `ph-kanban` | Gestión |
 | `ph-identification-badge` | RRHH |
+| `ph-hand-coins` | Sueldos |
 | `ph-factory` | Producción |
 | `ph-seal-check` | Calidad |
 | `ph-cash-register` | POS |
