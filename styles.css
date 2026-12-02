@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.127";
+  --ds-version: "1.2.8.128";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -4429,10 +4429,17 @@ button.ds-bottomnav-item { border: 0; background: none; cursor: pointer; font: i
   width: 52px; height: 52px; border: 0; border-radius: var(--radius-control);
   background: var(--mcp); color: var(--text-white);
   display: grid; place-items: center; cursor: pointer;
-  box-shadow: var(--shadow-md); touch-action: manipulation;
-  transition: transform var(--tr), box-shadow var(--tr);
+  box-shadow: var(--shadow-md); touch-action: none;
+  translate: 0 calc(var(--chat-fab-subir, 0px) * -1);
+  transition: transform var(--tr), box-shadow var(--tr), scale var(--tr), translate .26s cubic-bezier(.2, .8, .2, 1);
 }
 .ds-chat-fab .ds-chat-mcp { width: 22px; height: 22px; }
+/* v1.2.8.128 — se arrastra (yiqi-runtime.js). Al soltarlo se va al borde más cercano, como con un imán, y queda a
+   la altura donde se soltó: sube hasta 16 px debajo de la barra superior y no baja de su lugar de siempre, así no
+   tapa la barra inferior ni el .ds-fab. --chat-fab-subir guarda cuánto subió; .is-izq lo pasa al borde izquierdo.
+   Un toque (menos de 6 px de recorrido) sigue abriendo el chat. */
+.ds-chat-fab.is-izq { right: auto; left: max(16px, calc(env(safe-area-inset-left, 0px) + 16px)); }
+.ds-chat-fab.is-arrastrando { transition: none; scale: 1.06; box-shadow: var(--shadow-lg); cursor: grabbing; }
 .ds-chat-fab:active { transform: scale(.96); }
 .ds-chat-fab:focus-visible { outline: 2px solid var(--mcp); outline-offset: 3px; }
 body:has(.ds-bottomnav) .ds-chat-fab { bottom: calc(128px + env(safe-area-inset-bottom, 0px)); }

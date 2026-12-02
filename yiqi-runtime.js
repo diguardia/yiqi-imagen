@@ -1,5 +1,5 @@
 /**
- * YiQi Runtime — v1.2.8.127
+ * YiQi Runtime — v1.2.8.128
  * Utilidades JS compartidas para entregables HTML standalone.
  *
  * Uso:  <script src="/system/sdk/yiqi-runtime.js"></script>
@@ -413,6 +413,87 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () { initNavDrawer(); });
+
+  /* ── Chat flotante que se arrastra (.ds-chat-fab, v1.2.8.128) ──────────
+     Se arrastra con el dedo; al soltarlo va al borde izquierdo o derecho más
+     cercano y queda a esa altura. Sube hasta 16 px debajo de la barra superior y
+     no baja de su lugar de siempre. Menos de 6 px de recorrido es un toque: abre
+     el chat. Recuerda el lugar en el teléfono (localStorage). Solo actúa sobre el
+     botón fijo: la demo estática del showcase no se mueve. */
+  var CHAT_FAB_KEY = 'yiqi-chat-fab';
+  function chatFabLeer() { try { return JSON.parse(localStorage.getItem(CHAT_FAB_KEY)) || null; } catch (e) { return null; } }
+  function chatFabGuardar(v) { try { localStorage.setItem(CHAT_FAB_KEY, JSON.stringify(v)); } catch (e) {} }
+  function chatFabFijo(b) { var cs = getComputedStyle(b); return cs.position === 'fixed' && cs.display !== 'none'; }
+  function chatFabSubido(b) { return parseFloat(b.style.getPropertyValue('--chat-fab-subir')) || 0; }
+  /* Cuánto puede subir desde su lugar de siempre: hasta 16 px debajo de la barra superior. */
+  function chatFabMax(b) {
+    var top = b.getBoundingClientRect().top + chatFabSubido(b);
+    var barra = document.querySelector('.app-topbar, .topbar');
+    var piso = (barra ? barra.getBoundingClientRect().bottom : 0) + 16;
+    return Math.max(0, top - piso);
+  }
+  function chatFabAplicar(b, v) {
+    b.classList.toggle('is-izq', v.lado === 'izq');
+    b.style.setProperty('--chat-fab-subir', Math.min(Math.max(v.subir || 0, 0), chatFabMax(b)) + 'px');
+  }
+  function initChatFab() {
+    var v = chatFabLeer();
+    if (v) Array.prototype.forEach.call(document.querySelectorAll('.ds-chat-fab'), function (b) { if (chatFabFijo(b)) chatFabAplicar(b, v); });
+  }
+  (function () {
+    var st = null, soltadoEn = 0;
+    document.addEventListener('pointerdown', function (e) {
+      var b = e.target.closest && e.target.closest('.ds-chat-fab');
+      if (!b || !e.isPrimary || e.button !== 0 || !chatFabFijo(b)) return;
+      st = { b: b, id: e.pointerId, x0: e.clientX, y0: e.clientY, r: b.getBoundingClientRect(), s0: chatFabSubido(b), max: chatFabMax(b), movido: false, dx: 0, dy: 0 };
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dx = e.clientX - st.x0, dy = e.clientY - st.y0;
+      if (!st.movido) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        st.movido = true;
+        try { st.b.setPointerCapture(e.pointerId); } catch (err) {}
+        st.b.classList.add('is-arrastrando');
+      }
+      var W = document.documentElement.clientWidth;
+      st.dx = Math.min(Math.max(dx, -st.r.left), W - st.r.right);
+      st.dy = st.s0 - Math.min(Math.max(st.s0 - dy, 0), st.max);
+      st.b.style.translate = st.dx + 'px ' + (st.dy - st.s0) + 'px';
+    });
+    function soltar(e) {
+      if (!st || e.pointerId !== st.id) return;
+      var s = st; st = null;
+      if (!s.movido) return;
+      soltadoEn = Date.now();
+      var b = s.b, antes = b.getBoundingClientRect();
+      var centro = s.r.left + s.dx + s.r.width / 2;
+      var v = { lado: centro < document.documentElement.clientWidth / 2 ? 'izq' : 'der', subir: s.s0 - s.dy };
+      /* Sin transición mientras se mide: si no, la medida toma la posición a mitad de camino. */
+      b.style.transition = 'none';
+      b.classList.remove('is-arrastrando');
+      b.style.translate = '';
+      chatFabAplicar(b, v);
+      chatFabGuardar(v);
+      /* FLIP: arranca donde se soltó y se desliza al borde. */
+      var despues = b.getBoundingClientRect();
+      b.style.translate = (antes.left - despues.left) + 'px ' + (antes.top - despues.top - v.subir) + 'px';
+      void b.offsetWidth;
+      b.style.transition = '';
+      b.style.translate = '';
+    }
+    document.addEventListener('pointerup', soltar);
+    document.addEventListener('pointercancel', soltar);
+    /* Un arrastre no es un toque: el click que lo sigue no abre el chat. */
+    document.addEventListener('click', function (e) {
+      if (Date.now() - soltadoEn < 400 && e.target.closest && e.target.closest('.ds-chat-fab')) { e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    window.addEventListener('resize', function () {
+      var v = chatFabLeer();
+      if (v) Array.prototype.forEach.call(document.querySelectorAll('.ds-chat-fab'), function (b) { if (chatFabFijo(b)) chatFabAplicar(b, v); });
+    });
+  })();
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initChatFab); else initChatFab();
 
   function _ensureToastContainer() {
     if (_toastContainer) return _toastContainer;
@@ -1221,7 +1302,7 @@
     step: StepAPI,
 
     /* Meta */
-    version: '1.2.8.127',
+    version: '1.2.8.128',
   };
 
 }(window));
