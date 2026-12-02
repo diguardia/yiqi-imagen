@@ -2,7 +2,7 @@
    YiQi LLM FAB — Web Component
    Uso: <llm-fab base="./"></llm-fab>  (base = ruta a la raíz del repo)
    Carga yiqi-design.md + execution.md (en la raíz de yiqi-imagen) y los copia al clipboard.
-   DS v1.2.5
+   La versión es la del DS que esté publicado; este archivo no la repite.
    ============================================================ */
 
 class LlmFab extends HTMLElement {
