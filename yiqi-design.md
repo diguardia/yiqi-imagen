@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.128
+# YiQi Design System — Guía maestra v1.2.8.129
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -2938,7 +2938,7 @@ tenía resueltos y medidos.
 
 **Forma.** `.doc-tab` de 30 px y 12 px. La primera pestaña va al ras del lienzo, que tiene el borde superior izquierdo siempre recto. La activa se une al lienzo con dos curvas hacia afuera de 10 px (la primera, solo la derecha). El hover de una inactiva es una píldora de 6 px que no toca el lienzo. Radios en escala: botones de la fila 6, pestaña 10, tarjeta dentro del lienzo 10, lienzo 24 con 14 de padding (concéntricos). El «+» va separado 14 px.
 
-**Exceso.** Con `.doc-tabs-scroll` adentro de `.doc-tabs`, solo scrollean las pestañas. Se encogen hasta 110 px (nombre con elipsis en `.doc-tab-name`) antes de scrollear; `.doc-tabs-add` y `.doc-tabs-more` quedan fijos a la derecha. Con mouse, la ✕ de las inactivas aparece con hover; en táctil, siempre.
+**Exceso.** Con `.doc-tabs-scroll` adentro de `.doc-tabs`, solo scrollean las pestañas. Se encogen hasta mostrar 7 caracteres del nombre (con elipsis en `.doc-tab-name`), nunca menos de lo que pide su contenido (v1.2.8.129), antes de scrollear; `.doc-tabs-add` y `.doc-tabs-more` quedan fijos a la derecha. Con mouse, la ✕ de las inactivas aparece con hover; en táctil, siempre.
 
 **Lo que hace la app** (el DS no trae JS para esto): contar las pestañas fuera de vista y escribir «N más» en `.doc-tabs-more` (oculto con `hidden` cuando es 0), abrir con él la lista de todos los tableros, y mantener la activa a la vista (`scrollIntoView({ inline: 'nearest' })`). Sin `title` en las pestañas salvo que el nombre esté cortado.
 
@@ -3891,5 +3891,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.128 · Última actualización: 02/12/2026*
+*YiQi ERP · Design System v1.2.8.129 · Última actualización: 04/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.128";
+  --ds-version: "1.2.8.129";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -5325,7 +5325,11 @@ a.tile-row:hover { background: var(--bg-soft); }
 
 /* Pestanas que se encogen: el piso pasa de 110 px fijos a 7 caracteres de nombre. Con 110 de minimo,
    una pestana corta («Stock») media 110 aunque no hiciera falta, y la fila quedaba con huecos. */
-.doc-tabs-scroll .doc-tab { min-width: 0; }
+/* v1.2.8.129 — el piso de 7ch va en el nombre, pero la pestana tenia min-width: 0 y con eso se achicaba
+   por debajo de su contenido: en un celular con muchos tableros las inactivas median 18 px y los nombres
+   se dibujaban uno encima del otro. Con auto, la pestana no baja de lo que pide su contenido (7ch de
+   nombre mas la x) y las que no entran scrollean y se cuentan en .doc-tabs-more. */
+.doc-tabs-scroll .doc-tab { min-width: auto; }
 .doc-tabs-scroll .doc-tab-name { min-width: 7ch; }
 
 /* ── 62. BARRA DE ACCIONES PEGAJOSA DEL FORMULARIO (v1.2.8.63) ──
