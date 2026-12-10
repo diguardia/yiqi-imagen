@@ -256,6 +256,7 @@
 .cat-h-32:not(#cat):not(#cat) { height: 32px; }
 .cat-h-34:not(#cat):not(#cat) { height: 34px; }
 .cat-h-36:not(#cat):not(#cat) { height: 36px; }
+.cat-h-2:not(#cat):not(#cat) { height: 2px; }
 .cat-h-4:not(#cat):not(#cat) { height: 4px; }
 .cat-h-40:not(#cat):not(#cat) { height: 40px; }
 .cat-h-42:not(#cat):not(#cat) { height: 42px; }
@@ -593,6 +594,7 @@
 .cat-w-36:not(#cat):not(#cat) { width: 36px; }
 .cat-w-36pct:not(#cat):not(#cat) { width: 36%; }
 .cat-w-390:not(#cat):not(#cat) { width: 390px; }
+.cat-w-2:not(#cat):not(#cat) { width: 2px; }
 .cat-w-4:not(#cat):not(#cat) { width: 4px; }
 .cat-w-40:not(#cat):not(#cat) { width: 40px; }
 .cat-w-41pct:not(#cat):not(#cat) { width: 41%; }

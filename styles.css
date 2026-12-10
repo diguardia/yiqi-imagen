@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.131";
+  --ds-version: "1.2.8.132";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -229,6 +229,29 @@
   --radius-popover:  var(--radius);       /* menus flotantes y toasts */
   --radius-control:  var(--radius-pill);  /* filtros, chips, badges, toggles, selectores en barra */
   --radius-track:    var(--radius-pill);  /* pistas, barras de progreso, scrollbars */
+
+  /* v1.2.8.132 — escala de espacios. El DS documentaba la escala en §05 pero
+     no la tenia como tokens: cada padding, margin y gap se escribia en px
+     (126 veces 8px, 114 veces 10px...). Un pedido al frontend no podia
+     nombrar un espacio sin escribir el numero. El nombre es el valor en px,
+     asi se lee sin buscarlo. Los componentes existentes no cambian: pasarlos
+     a estos tokens queda para otra version. */
+  --space-2:   2px;
+  --space-4:   4px;
+  --space-6:   6px;
+  --space-8:   8px;
+  --space-10:  10px;
+  --space-12:  12px;
+  --space-14:  14px;
+  --space-16:  16px;
+  --space-18:  18px;
+  --space-20:  20px;
+  --space-22:  22px;
+  --space-24:  24px;
+  --space-28:  28px;
+  --space-32:  32px;
+  --space-36:  36px;
+  --space-40:  40px;
   --tr: 180ms ease;
   /* Escala tipográfica */
   --fs-section-hero: 24px;

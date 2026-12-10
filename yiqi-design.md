@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.131
+# YiQi Design System — Guía maestra v1.2.8.132
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -479,6 +479,27 @@ Un componente no elige su radio: usa el de su **rol**. Los roles se definen una 
 **Pendiente.** El control mira solo `styles.css`. `ds-doc.css`, `site.css`, los estilos en línea del catálogo y los componentes en JS todavía usan la escala directa.
 
 ---
+
+### 3.3 Escala de espacios *(nuevo en v1.2.8.132)*
+
+Todo padding, margin y gap se escribe con un token de la escala, no en px. El nombre es el valor: `--space-12` son 12 px.
+
+| Token | px | Token | px |
+|---|---|---|---|
+| `--space-2` | 2 | `--space-18` | 18 |
+| `--space-4` | 4 | `--space-20` | 20 |
+| `--space-6` | 6 | `--space-22` | 22 |
+| `--space-8` | 8 | `--space-24` | 24 |
+| `--space-10` | 10 | `--space-28` | 28 |
+| `--space-12` | 12 | `--space-32` | 32 |
+| `--space-14` | 14 | `--space-36` | 36 |
+| `--space-16` | 16 | `--space-40` | 40 |
+
+```css
+.instance-header { padding: var(--space-14) var(--space-20) var(--space-14) var(--space-16); gap: var(--space-40); }
+```
+
+Los componentes existentes todavía escriben px; se pasan a tokens en otra versión. Lo nuevo nace con tokens.
 
 ## 4. Token `--text-cyan-muted` *(nuevo en v1.2.5)*
 
@@ -3928,5 +3949,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.131 · Última actualización: 10/12/2026*
+*YiQi ERP · Design System v1.2.8.132 · Última actualización: 10/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
