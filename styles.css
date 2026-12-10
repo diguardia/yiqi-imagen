@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.132";
+  --ds-version: "1.2.8.133";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -5173,6 +5173,16 @@ html[data-theme="light"] .fondo-horizonte { opacity: .38; }
   padding: 14px;
 }
 .doc-tabs-panel .panel--tile { border-radius: var(--radius-item); }
+
+/* v1.2.8.133 — grupo a la derecha (.doc-tabs-end). Hay pestanas que no son parte de la secuencia:
+   en la ficha de un registro, Comentarios y Eventos son historial y van aparte, contra el borde
+   derecho. Es la regla de la primera pestana, en espejo: la ultima del grupo va al ras del lienzo
+   y, activa, no lleva la curva derecha; el lienzo suma .doc-tabs-panel--end, con la esquina superior
+   derecha tambien recta. La primera del grupo no es la primera de la fila: recupera su curva izquierda. */
+.doc-tabs-end { display: flex; align-items: flex-end; gap: var(--space-2); margin-left: auto; flex-shrink: 0; }
+.doc-tabs-end .doc-tab.is-active:first-child::before { display: block; }
+.doc-tabs-end .doc-tab.is-active:last-child::after { display: none; }
+.doc-tabs-panel--end { border-top-right-radius: 0; }
 
 /* ── 57. SELECTOR DE ARCHIVO ─────────────────────────────────
    v1.2.8.50 — el DS no tenia regla para input[type="file"], asi que el
