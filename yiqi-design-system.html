@@ -6968,13 +6968,13 @@ if (v) target.textContent = `DS v${v}`;</code></pre>
 <thead><tr><th>Clase</th><th>Regla</th></tr></thead>
 <tbody>
 <tr><td><code>.doc-tabs</code></td><td>La fila. <code>align-items: flex-end</code> para que la activa apoye contra el panel, fondo <code>--bg</code> y scroll horizontal sin barra visible.</td></tr>
-<tr><td><code>.doc-tab</code></td><td>La pesta&ntilde;a. Alto <strong>36</strong>, el mismo de los controles desde la v1.2.8.45. Radio solo arriba.</td></tr>
+<tr><td><code>.doc-tab</code></td><td>La pesta&ntilde;a. Alto <strong>30</strong> y texto de 12&nbsp;px desde la v1.2.8.59 (antes 36 y 13). Radio solo arriba (<code>--radius-item</code>).</td></tr>
 <tr><td><code>.doc-tab.is-active</code></td><td>Fondo <code>--card-bg</code>: <strong>el mismo del panel</strong>. Ah&iacute; est&aacute; todo el componente.</td></tr>
 <tr><td><code>.doc-tab-close</code></td><td>La &times;, <strong>dentro</strong> de la pesta&ntilde;a y a la derecha del nombre, que es donde la busca cualquiera que haya usado un navegador.</td></tr>
 <tr><td><code>.doc-tab-menu</code></td><td>Tres puntos: renombrar, duplicar. <strong>Solo se ve en la activa</strong> &mdash; no se renombra un documento que no est&aacute;s mirando. Se renderiza siempre; lo decide el CSS, no el consumidor.</td></tr>
 <tr><td><code>.doc-tab--fija</code></td><td>La pesta&ntilde;a que no se cierra ni se renombra &mdash;la de inicio&mdash;: esconde las dos y recupera el relleno derecho.</td></tr>
 <tr><td><code>.doc-tabs-add</code></td><td>El <strong>+</strong> del final, centrado contra la fila.</td></tr>
-<tr><td><code>.doc-tabs-panel</code></td><td>El lienzo. Radio <code>0 lg lg lg</code>: sin esquina arriba a la izquierda, que es por donde se funde con la activa.</td></tr>
+<tr><td><code>.doc-tabs-panel</code></td><td>El lienzo. Radio <code>0 panel panel panel</code> (<code>--radius-panel</code>, 24) y relleno de 14: sin esquina arriba a la izquierda, que es por donde se funde con la activa.</td></tr>
 <tr><td><code>.doc-tabs-end</code></td><td>El grupo de la derecha <em>(v1.2.8.133)</em>. <code>margin-left: auto</code> y el mismo <code>gap</code> de la fila (<code>--space-2</code>). Su &uacute;ltima pesta&ntilde;a, activa, no lleva la curva derecha; la primera conserva la izquierda.</td></tr>
 <tr><td><code>.doc-tabs-panel--end</code></td><td>El lienzo cuando hay grupo a la derecha <em>(v1.2.8.133)</em>: tambi&eacute;n sin esquina arriba a la derecha.</td></tr>
 </tbody>

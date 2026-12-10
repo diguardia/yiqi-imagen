@@ -2606,11 +2606,11 @@ debajo de una lista de opciones. Si ese fondo no coincide, no es este componente
 ### CSS
 
 ```css
-.doc-tabs { display: flex; align-items: flex-end; gap: 2px; padding: 0 8px;
+.doc-tabs { display: flex; align-items: flex-end; gap: 2px; padding: 0;
             background: var(--bg); overflow-x: auto; scrollbar-width: none }
-.doc-tab  { height: 36px; padding: 0 6px 0 14px; gap: 5px;
+.doc-tab  { height: 30px; padding: 0 4px 0 12px; gap: 4px;   /* v1.2.8.59; antes 36, 0 6px 0 14px y 5px */
             background: transparent; color: var(--muted);
-            font: 500 13px var(--sans);
+            font: 500 12px var(--sans);
             border-radius: var(--radius-item) var(--radius-item) 0 0 }
 .doc-tab.is-active { background: var(--card-bg); color: var(--text); font-weight: 600 }
 
@@ -2619,7 +2619,7 @@ debajo de una lista de opciones. Si ese fondo no coincide, no es este componente
 .doc-tab--fija .doc-tab-menu,
 .doc-tab--fija .doc-tab-close { display: none }
 
-.doc-tabs-panel { background: var(--card-bg); padding: 20px;
+.doc-tabs-panel { background: var(--card-bg); padding: 14px;
                   border-radius: 0 var(--radius-panel) var(--radius-panel) var(--radius-panel) }
 ```
 
