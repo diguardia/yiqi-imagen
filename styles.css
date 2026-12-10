@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.130";
+  --ds-version: "1.2.8.131";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -5651,6 +5651,75 @@ a.tile-row:hover { background: var(--bg-soft); }
 .ds-dropzone-file.is-error .ds-dropzone-thumb { background: var(--red-soft); color: var(--red); }
 .ds-dropzone-file.is-error .ds-dropzone-info span { color: var(--red); }
 .ds-dropzone-note { margin: 6px 2px 0; font: 400 var(--fs-caption)/1.4 var(--sans); color: var(--muted-2); }
+
+/* ── 97. VISTA DE ARCHIVOS: LISTA O ÍCONOS (v1.2.8.131) ──
+   Los adjuntos de un registro pasan de campos fijos (Adjunto 1, Adjunto 2)
+   a una lista sin tope. Con PDF alcanza la lista; con fotos, la persona
+   reconoce el archivo al verlo, y para eso esta la vista de iconos.
+   - .ds-viewswitch: dos botones de icono juntos (lista / cuadricula). El
+     activo lleva aria-pressed="true" y el fondo tonal del DS. Radios
+     concentricos: contenedor 10 (--radius-item) con 4 de aire, botones 6.
+   - .ds-files.is-list: la lista es la tabla compacta del DS; el comentario
+     pasa de renglon hasta 3 lineas (.ds-file-comment), no se corta en una.
+   - .ds-files.is-grid: tarjetas de 160 minimo. Miniatura 4:3 (la foto, o el
+     icono del tipo si no es imagen), nombre con «…», comentario en 2 lineas
+     y quien/cuando en mono. Las acciones aparecen con hover o foco; en
+     pantallas tactiles quedan siempre visibles.
+   La vista elegida la recuerda la app (preferencia por persona); el DS
+   solo dibuja los dos estados. */
+.ds-files-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+.ds-files-count { font: 500 var(--fs-caption)/1.4 var(--sans); color: var(--muted-2); }
+.ds-viewswitch {
+  display: inline-flex; gap: 2px; padding: 4px;
+  border-radius: var(--radius-item);
+  background: color-mix(in srgb, var(--text) 6%, transparent);
+}
+.ds-viewswitch-btn {
+  display: grid; place-items: center; width: 28px; height: 28px;
+  border: 0; border-radius: var(--radius-detail);
+  background: transparent; color: var(--muted); cursor: pointer;
+  transition: background var(--tr), color var(--tr);
+}
+.ds-viewswitch-btn i, .ds-viewswitch-btn svg { font-size: 16px; width: 16px; height: 16px; }
+.ds-viewswitch-btn:hover { color: var(--text); }
+.ds-viewswitch-btn[aria-pressed="true"] { background: var(--cyan-soft); color: var(--cyan); }
+.ds-viewswitch-btn:focus-visible { outline: 2px solid var(--cyan-night); outline-offset: 2px; }
+
+.ds-files.is-grid .ds-files-list { display: none; }
+.ds-files.is-list .ds-files-grid { display: none; }
+.ds-file-name { display: inline-flex; align-items: center; gap: 8px; font-weight: 500; }
+.ds-file-name i { color: var(--cyan); font-size: 16px; }
+.ds-files .data-table td.ds-file-comment { white-space: normal; max-width: none; min-width: 240px; }
+.ds-file-comment-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.ds-file-row-actions { display: inline-flex; gap: 2px; vertical-align: middle; }
+
+.ds-files-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 14px; }
+.ds-file-card {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  padding: 8px; border-radius: var(--radius-card); background: var(--tile-bg);
+  min-width: 0;
+}
+.ds-file-thumb {
+  aspect-ratio: 4 / 3; border-radius: var(--radius-item); overflow: hidden;
+  display: grid; place-items: center;
+  background: color-mix(in srgb, var(--text) 6%, transparent); color: var(--muted);
+}
+.ds-file-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.ds-file-thumb i { font-size: 32px; }
+.ds-file-card-name { padding: 0 4px; font: 500 var(--fs-body)/1.4 var(--sans); color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-file-card-comment {
+  padding: 0 4px; font: 400 12px/1.4 var(--sans); color: var(--muted);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
+}
+.ds-file-card-meta { padding: 0 4px 2px; font: 400 11px/1.4 var(--mono); color: var(--muted-2); }
+.ds-file-card-actions {
+  position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; padding: 2px;
+  border-radius: var(--radius-item); background: var(--tile-bg);
+  opacity: 0; transition: opacity var(--tr);
+}
+.ds-file-card:hover .ds-file-card-actions,
+.ds-file-card:focus-within .ds-file-card-actions { opacity: 1; }
+@media (hover: none) { .ds-file-card-actions { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .ds-dropzone-progress > i { transition: none; } }
 
 /* ── 72. MENU DE ACCIONES: CAPA, ALTO Y ELIMINAR EN ROJO (v1.2.8.86) ──

@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.130
+# YiQi Design System — Guía maestra v1.2.8.131
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -2721,6 +2721,43 @@ punto coincida con `.badge-blue`.
 
 ---
 
+### Vista de archivos: lista o íconos *(nuevo en v1.2.8.131 · catálogo §97)*
+
+Los adjuntos de un registro van en una lista sin tope, con comentario, quién lo subió y cuándo. Con PDF alcanza la lista; con fotos, la persona reconoce el archivo al verlo, y para eso está la vista de íconos. `.ds-viewswitch` cambia entre las dos y la app recuerda la última vista de cada persona.
+
+```html
+<div class="ds-files is-grid">            <!-- o is-list -->
+  <div class="ds-files-bar">
+    <span class="ds-files-count">6 archivos</span>
+    <div class="ds-viewswitch" role="group" aria-label="Vista">
+      <button class="ds-viewswitch-btn" aria-pressed="false" aria-label="Lista"><i class="ph ph-list-bullets"></i></button>
+      <button class="ds-viewswitch-btn" aria-pressed="true" aria-label="Íconos"><i class="ph ph-squares-four"></i></button>
+    </div>
+  </div>
+  <div class="ds-files-grid">
+    <div class="ds-file-card" tabindex="0">
+      <div class="ds-file-thumb"><img src="…" alt=""></div>   <!-- o <i class="ph ph-file-pdf"></i> -->
+      <div class="ds-file-card-name">obra-frente.jpg</div>
+      <div class="ds-file-card-comment">Frente terminado</div>
+      <div class="ds-file-card-meta">Paula Díaz · 09/12/2026</div>
+      <div class="ds-file-card-actions">…</div>
+    </div>
+  </div>
+  <div class="ds-files-list">
+    <table class="data-table data-table--compact">…
+      <td class="ds-file-comment"><span class="ds-file-comment-text">…</span></td>
+      <td class="num"><span class="ds-file-row-actions">…</span></td>
+    </table>
+  </div>
+</div>
+```
+
+**Reglas**
+- Selector: dos botones de 28 dentro de un velo al 6 %; el activo con `aria-pressed="true"` y `--cyan-soft`. Radios concéntricos 10 / 6.
+- Tarjeta: `--tile-bg`, radio de tarjeta, 8 de aire; miniatura 4:3 (la foto recortada, o el ícono del tipo sobre el velo); nombre con «…», comentario en 2 líneas, quién y cuándo en mono.
+- Acciones (descargar, reemplazar, quitar): aparecen con hover o foco; en pantallas táctiles quedan siempre visibles.
+- Lista: la tabla compacta del DS; el comentario pasa de renglón hasta 3 líneas, no se corta en una.
+
 ## 38. `--tile-bg` — la tarjeta dentro de un panel *(nuevo en v1.2.8.51)*
 
 En oscuro `--bg-elev-2` y `--card-bg` valen lo mismo (`#14161b`). Una tarjeta de tablero
@@ -3891,5 +3928,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.130 · Última actualización: 10/12/2026*
+*YiQi ERP · Design System v1.2.8.131 · Última actualización: 10/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*
