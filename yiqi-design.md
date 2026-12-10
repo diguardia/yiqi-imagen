@@ -1,4 +1,4 @@
-# YiQi Design System — Guía maestra v1.2.8.129
+# YiQi Design System — Guía maestra v1.2.8.130
 
 > Guía de referencia para implementación de UI en productos YiQi ERP. **La fuente única es este repo, `yiqi-imagen`**: `styles.css` (tokens + componentes, se publica al CDN), `yiqi-design-system.html` (catálogo), `examples/showcase.html` (showcase) y este documento. Casa única del DS desde el **11/06/2026**; `www.yiqi/` es solo el sitio y ya no aloja el Design System — lo consume del CDN como cualquier app.
 > Este archivo reemplaza cualquier versión anterior de `yiqi-design.md`.
@@ -868,7 +868,7 @@ img, svg { max-width: 100%; }
 /* No hay .btn-secondary. La accion secundaria es .btn-ghost, o .btn a secas. */
 
 /* Tamaños y ancho */
-.btn-sm   { padding: 7px 12px;  font-size: 12px; }
+.btn-sm   { min-height: 32px; padding: 0 12px; font-size: 12px; } /* v1.2.8.130: 32 de alto, 36 en táctil */
 .btn-lg   { padding: 13px 20px; font-size: 14px; }
 .btn-xl   { padding: 16px 32px; font-size: 15px; }
 .btn-full { width: 100%; justify-content: center; }
@@ -3891,5 +3891,5 @@ En el menú de la cuenta, «Apariencia» abre un panel lateral donde el usuario 
 
 **Gráficos.** El color principal de un gráfico (la serie única, la barra destacada, la línea, la primera porción de una torta) es `--chart-accent`, no `--cyan`. Vale `var(--cyan)`, salvo de noche con el cian de la marca (YiQi, Kraft, Concreto, Acero, Neutro, Grafito y Silicio), donde es `#41adc8`: `#00ccff` en superficies grandes encandila. Las barras comunes siguen en `--cyan-chart-bar` y las áreas en `--cyan-chart-line`, que de noche se apagan igual. Botones, links, KPI y la Q siguen con `--cyan` (v1.2.8.121).
 
-*YiQi ERP · Design System v1.2.8.129 · Última actualización: 04/12/2026*
+*YiQi ERP · Design System v1.2.8.130 · Última actualización: 10/12/2026*
 *Reemplaza todas las versiones anteriores de yiqi-design.md*

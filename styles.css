@@ -174,7 +174,7 @@
      homologador, que audita codigo local— no pueden leer version.json.
      Se lee con getComputedStyle(...).getPropertyValue('--ds-version').
      DEBE coincidir con version.json. Ver §52. */
-  --ds-version: "1.2.8.129";
+  --ds-version: "1.2.8.130";
 
   /* Layout */
   --topbar-h:  48px;   /* v1.2.8.60: era 56. Controles de 32 + 8 arriba y abajo */
@@ -897,7 +897,17 @@ html[data-theme="light"] .brand-logo-light { display: block; }
 }
 .btn-wa:hover { background: var(--wa-soft-2); color: var(--wa); }
 
-.btn-sm { padding: 7px 12px; font-size: 12px; border-radius: var(--radius-item); }
+/* v1.2.8.130 — .btn-sm no era mas bajo que .btn. Achicaba el texto y el relleno,
+   pero .btn fija min-height: 36px (v1.2.8.45) y .btn-sm no lo pisaba: un boton
+   chico medía 36, igual que el normal. Visto en la barra de acciones de la ficha
+   del ERP, donde se lo pidio para bajar el peso de las transiciones y no bajo
+   nada. Pasa a 32, el mismo alto que .btn-icon-sm, asi que un boton chico con
+   texto y uno de icono quedan a la par. En pantallas tactiles se queda en 36:
+   el area de toque no se achica. 10/12/2026. */
+.btn-sm { min-height: 32px; padding: 0 12px; font-size: 12px; border-radius: var(--radius-item); }
+@media (hover: none) and (pointer: coarse) {
+  .btn-sm { min-height: 36px; }
+}
 .btn-lg {
   padding: 13px 20px;
   font-size: 14px;
